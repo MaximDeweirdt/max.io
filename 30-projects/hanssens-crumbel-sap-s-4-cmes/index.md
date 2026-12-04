@@ -84,7 +84,7 @@ Reference material for the evening run and for when you need the detail. Folded 
 > - _none yet_
 
 > [!abstract]- Change requests (MES)
-> - [[30-projects/hanssens-crumbel-sap-s-4-cmes/change-requests-mes|MES change requests]] — 21 CRs from [[70-resources/hanssens-crumbel/hanssens-crumbel-change-request-list-after-blueprint-v2.xlsm|the full CR list]] (snapshot 4 Dec 2026)
+> - [[30-projects/hanssens-crumbel-sap-s-4-cmes/change-requests/change-requests-mes|MES change requests]] — 21 CRs from [[70-resources/hanssens-crumbel/hanssens-crumbel-change-request-list-after-blueprint-v2.xlsm|the full CR list]] (snapshot 4 Dec 2026)
 
 > [!info]- Context
 > - **Contacts** — [[50-people/yann-provoost|Yann Provoost]], [[50-people/alexander-ceule|Alexander Ceule]] (key people); sponsor [[50-people/evelien-vanhooren|Evelien Vanhooren]]; PM [[50-people/kim-clement|Kim Clement]]
