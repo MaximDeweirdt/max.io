@@ -11,10 +11,14 @@
             "id": "f502b5a9c77ef15a",
             "type": "leaf",
             "state": {
-              "type": "vault-home",
-              "state": {},
-              "icon": "home",
-              "title": "Home"
+              "type": "split-diff-view",
+              "state": {
+                "aFile": ".obsidian/plugins/obsidian-git/data.json",
+                "bFile": ".obsidian/plugins/obsidian-git/data.json",
+                "aRef": ""
+              },
+              "icon": "diff",
+              "title": "Diff: data.json  (Working Tree)"
             }
           }
         ]
@@ -86,7 +90,7 @@
             }
           }
         ],
-        "currentTab": 3
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -206,7 +210,7 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "64855695a47d8a56",
+  "active": "f502b5a9c77ef15a",
   "lastOpenFiles": [
     "Start here.md",
     "65-to-dos/To Dos.base",
