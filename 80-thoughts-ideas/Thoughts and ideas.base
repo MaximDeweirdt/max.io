@@ -1,0 +1,75 @@
+filters:
+  and:
+    - file.inFolder("80-thoughts-ideas")
+    - file.ext == "md"
+formulas:
+  note: link(file.path, file.basename)
+  project_group: if(projects, projects.map(if(file("30-projects/" + value + "/index.md"), file("30-projects/" + value + "/index.md").properties["project-name"], value)).join(" · "), "Not linked")
+  mtime-dmy: file.mtime.format("DD/MM/YYYY")
+  ctime-dmy: file.ctime.format("DD/MM/YYYY")
+  absorbed-dmy: if(note["absorbed"], date(note["absorbed"]).format("DD/MM/YYYY"), "")
+properties:
+  formula.note:
+    displayName: Note
+  formula.project_group:
+    displayName: Project
+  note.include:
+    displayName: Include
+  note.absorbed:
+    displayName: Absorbed
+  note.projects:
+    displayName: Project
+  note.people:
+    displayName: People
+  note.entities:
+    displayName: Entities
+  file.mtime:
+    displayName: Last edited
+  file.ctime:
+    displayName: Created
+  formula.mtime-dmy:
+    displayName: Last edited
+  formula.ctime-dmy:
+    displayName: Created
+  formula.absorbed-dmy:
+    displayName: Absorbed
+views:
+  - type: table
+    name: Yours
+    filters:
+      or:
+        - absorbed.isEmpty()
+        - file.mtime >= absorbed + "1d"
+    groupBy:
+      property: formula.project_group
+      direction: ASC
+    order:
+      - formula.note
+      - include
+      - projects
+      - people
+      - entities
+      - formula.mtime-dmy
+      - formula.ctime-dmy
+    sort:
+      - property: file.mtime
+        direction: DESC
+    columnSize:
+      formula.note: 320
+  - type: table
+    name: Absorbed
+    filters:
+      and:
+        - "!absorbed.isEmpty()"
+    groupBy:
+      property: formula.project_group
+      direction: ASC
+    order:
+      - formula.note
+      - formula.absorbed-dmy
+      - include
+    sort:
+      - property: absorbed
+        direction: DESC
+    columnSize:
+      formula.note: 320

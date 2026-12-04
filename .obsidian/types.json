@@ -1,0 +1,22 @@
+{
+  "types": {
+    "aliases": "aliases",
+    "cssclasses": "multitext",
+    "tags": "tags",
+    "absorbed": "date",
+    "assignee": "text",
+    "archived": "checkbox",
+    "done": "checkbox",
+    "due": "date",
+    "include": "checkbox",
+    "note-closed": "date",
+    "projects": "multitext",
+    "reviewed": "checkbox",
+    "source-line": "text",
+    "status": "text",
+    "role-sponsor": "text",
+    "role-delivery-lead": "text",
+    "role-key-stakeholders": "multitext",
+    "role-project-manager": "text"
+  }
+}

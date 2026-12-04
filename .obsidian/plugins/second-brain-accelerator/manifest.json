@@ -1,0 +1,9 @@
+{
+  "id": "second-brain-accelerator",
+  "name": "Second Brain",
+  "version": "0.18.7",
+  "minAppVersion": "1.10.0",
+  "description": "The vault's pages: Home (what needs you, today's meetings, the to do's board, the project pulse), the day view (a daily note as a page, with your notes and to do's typed straight into each meeting card), and the table options (every allowed value in a Bases cell, the To Do's Kanban view and the to do window).",
+  "author": "delaware",
+  "isDesktopOnly": false
+}

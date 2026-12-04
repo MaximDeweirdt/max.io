@@ -1,0 +1,22 @@
+{
+  "removed": {},
+  "snapshot": {
+    "decospan-sap-dm": [
+      "matthias-clarysse",
+      "stijn-robbrechts"
+    ],
+    "delaware-sap-dm-delaware": [
+      "andy-lievens",
+      "maxim-deweirdt"
+    ],
+    "hanssens-crumbel-sap-s-4-cmes": [
+      "evelien-vanhooren",
+      "maxim-deweirdt",
+      "kim-clement",
+      "louis-hanssens-crumbel",
+      "yann-provoost",
+      "alexander-ceule"
+    ],
+    "vlaio-knodi": []
+  }
+}

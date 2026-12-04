@@ -1,0 +1,35 @@
+filters:
+  or:
+    - and:
+        - file.inFolder("10-inbox")
+        - file.name != "README"
+        - file.ext != "base"
+    - and:
+        - file.inFolder("80-thoughts-ideas")
+        - file.ext == "md"
+        - include == true
+formulas:
+  item: link(file.path, file.basename)
+  kind: if(file.inFolder("80-thoughts-ideas"), "Your note", if(file.ext == "txt", "Text", if(file.ext == "md", "Note", file.ext.upper())))
+  ctime-dmy: file.ctime.format("DD/MM/YYYY")
+properties:
+  formula.item:
+    displayName: Picked up tonight
+  formula.kind:
+    displayName: Kind
+  file.ctime:
+    displayName: Added
+  formula.ctime-dmy:
+    displayName: Added
+views:
+  - type: table
+    name: Tonight
+    order:
+      - formula.item
+      - formula.kind
+      - formula.ctime-dmy
+    sort:
+      - property: file.ctime
+        direction: DESC
+    columnSize:
+      formula.item: 460

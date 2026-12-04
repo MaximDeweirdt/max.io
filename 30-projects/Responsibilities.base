@@ -1,0 +1,100 @@
+filters:
+  and:
+    - file.inFolder("30-projects")
+    - file.name == "index"
+    - note["project-type"] == "area-of-responsibility"
+formulas:
+  open: link(file.path, "→")
+  entity-link: if(entity, link("40-entities/" + entity + "/dossier.md", if(file("40-entities/" + entity + "/dossier.md"), file("40-entities/" + entity + "/dossier.md").properties["entity-name"], entity)), "")
+  parentname: if(parent, if(file("30-projects/" + parent + "/index.md"), file("30-projects/" + parent + "/index.md").properties["project-name"], parent), "")
+  grandparent: if(parent, if(file("30-projects/" + parent + "/index.md"), file("30-projects/" + parent + "/index.md").properties["parent"], ""), "")
+  grandparentname: if(formula.grandparent, if(file("30-projects/" + formula.grandparent + "/index.md"), file("30-projects/" + formula.grandparent + "/index.md").properties["project-name"], formula.grandparent), "")
+  greatgrandparent: if(formula.grandparent, if(file("30-projects/" + formula.grandparent + "/index.md"), file("30-projects/" + formula.grandparent + "/index.md").properties["parent"], ""), "")
+  greatgrandparentname: if(formula.greatgrandparent, if(file("30-projects/" + formula.greatgrandparent + "/index.md"), file("30-projects/" + formula.greatgrandparent + "/index.md").properties["project-name"], formula.greatgrandparent), "")
+  level: if(formula.greatgrandparent, 4, if(formula.grandparent, 3, if(parent, 2, 1)))
+  sortkey: if(formula.greatgrandparent, formula.greatgrandparentname + " / " + formula.grandparentname + " / " + formula.parentname + " / " + note["project-name"], if(formula.grandparent, formula.grandparentname + " / " + formula.parentname + " / " + note["project-name"], if(parent, formula.parentname + " / " + note["project-name"], note["project-name"])))
+  name: if(formula.greatgrandparent, "      ↳ " + note["project-name"], if(formula.grandparent, "   ↳ " + note["project-name"], if(parent, "↳ " + note["project-name"], note["project-name"])))
+  owner-name: if(owner, if(file("50-people/" + owner + ".md"), file("50-people/" + owner + ".md").properties["person-name"], owner), "")
+  state: if(status, status.title(), "")
+  team: 'file.properties.keys().filter(value.startsWith("role-")).map(value.slice(5) + ": " + file.properties[value]).join(" | ")'
+  last-updated-dmy: if(note["last-updated"], date(note["last-updated"]).format("DD/MM/YYYY"), "")
+  next-milestone-date-dmy: if(note["next-milestone-date"], date(note["next-milestone-date"]).format("DD/MM/YYYY"), "")
+properties:
+  formula.open:
+    displayName: " "
+  note.project-name:
+    displayName: Responsibility
+  formula.state:
+    displayName: Status
+  formula.name:
+    displayName: Responsibility
+  formula.entity-link:
+    displayName: Entity
+  formula.owner-name:
+    displayName: Owner
+  formula.team:
+    displayName: Team
+  note.next-milestone:
+    displayName: Next Milestone
+  note.next-milestone-date:
+    displayName: Due
+  note.last-updated:
+    displayName: Updated
+  note.meetings-30d:
+    displayName: Meetings (30 days)
+  note.meetings-7d:
+    displayName: Meetings (7 days)
+  formula.last-updated-dmy:
+    displayName: Updated
+  formula.next-milestone-date-dmy:
+    displayName: Due
+views:
+  - type: table
+    name: Active
+    filters:
+      and:
+        - status == "active"
+    order:
+      - formula.open
+      - project-name
+      - formula.entity-link
+      - formula.team
+      - next-milestone
+      - formula.next-milestone-date-dmy
+      - formula.last-updated-dmy
+      - meetings-30d
+      - meetings-7d
+    sort:
+      - property: last-updated
+        direction: DESC
+    columnSize:
+      note.next-milestone: 210
+      formula.next-milestone-date-dmy: 110
+      formula.last-updated-dmy: 110
+      note.meetings-30d: 160
+      note.meetings-7d: 150
+  - type: table
+    name: Tree
+    order:
+      - formula.open
+      - formula.name
+      - formula.state
+      - formula.entity-link
+      - formula.owner-name
+      - formula.last-updated-dmy
+    sort:
+      - property: formula.sortkey
+        direction: ASC
+  - type: table
+    name: All
+    order:
+      - formula.open
+      - project-name
+      - formula.state
+      - formula.entity-link
+      - formula.owner-name
+      - formula.team
+      - formula.last-updated-dmy
+    sort:
+      - property: last-updated
+        direction: DESC

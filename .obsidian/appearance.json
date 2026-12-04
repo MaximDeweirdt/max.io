@@ -1,0 +1,7 @@
+{
+  "cssTheme": "Minimal",
+  "enabledCssSnippets": [
+    "sb-accelerator"
+  ],
+  "showRibbon": false
+}

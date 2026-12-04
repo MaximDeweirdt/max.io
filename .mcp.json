@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "second-brain-to-dos": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "C:\\Users\\deweirdtm\\.claude\\mcp-servers\\second-brain-to-dos\\server\\index.js"
+      ],
+      "env": {}
+    }
+  }
+}

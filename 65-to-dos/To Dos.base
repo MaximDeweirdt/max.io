@@ -1,0 +1,195 @@
+filters:
+  and:
+    - file.inFolder("65-to-dos")
+    - file.ext == "md"
+    - type == "to-do"
+formulas:
+  todo: link(file.path, if(note["to-do"], note["to-do"].replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1"), file.basename))
+  project_group: if(project, if(file("30-projects/" + project + "/index.md"), file("30-projects/" + project + "/index.md").properties["project-name"], project), "Backlog")
+  assignee_group: if(assignee, if(file("50-people/" + assignee + ".md"), if(file("50-people/" + assignee + ".md").properties["is-owner"] == true, "Me", if(file("50-people/" + assignee + ".md").properties["person-name"], file("50-people/" + assignee + ".md").properties["person-name"], assignee)), assignee), "Unassigned")
+  status_label: if(status, if(status == "discarded", "Not a to-do", status.title()), if(done == true, "Done", "No status"))
+  days_left: if(due.isEmpty(), "", (date(due) - today()).days.round())
+  deadline: if(due.isEmpty() || formula.is_done, "", html("<span class='sb-deadline sb-deadline-" + if(formula.days_left < 0, "late", if(formula.days_left == 0, "today", "ahead")) + "'>" + if(formula.days_left < 0, "Overdue", if(formula.days_left == 0, "Today", if(formula.days_left == 1, "In 1 day", if(formula.days_left <= 5, "In " + formula.days_left + " days", "In 5+ days")))) + "</span>"))
+  is_done: status == "done" || (status.isEmpty() && done == true)
+  week_end: if(number(today().format("E")) >= 6, 12 - number(today().format("E")), 7)
+  column: if(formula.is_done, "Done", if(status == "waiting", "Waiting", if(!due.isEmpty() && formula.days_left <= 0, "Today", if(!due.isEmpty() && formula.days_left <= formula.week_end, "This week", "Backlog"))))
+  due_dmy: if(due.isEmpty(), "", date(due).format("DD/MM/YYYY"))
+  card_project: if(project, if(file("30-projects/" + project + "/index.md"), file("30-projects/" + project + "/index.md").properties["project-name"], project), "No project")
+  card_assignee: if(assignee, if(file("50-people/" + assignee + ".md"), if(file("50-people/" + assignee + ".md").properties["is-owner"] == true, "Me", if(file("50-people/" + assignee + ".md").properties["person-name"], file("50-people/" + assignee + ".md").properties["person-name"], assignee)), assignee), "Nobody named")
+  mtime-dmy: file.mtime.format("DD/MM/YYYY")
+  ctime-dmy: file.ctime.format("DD/MM/YYYY")
+properties:
+  formula.todo:
+    displayName: To do
+  formula.project_group:
+    displayName: Project
+  formula.assignee_group:
+    displayName: Assignee
+  formula.status_label:
+    displayName: Status
+  formula.deadline:
+    displayName: Deadline
+  formula.column:
+    displayName: Column
+  formula.due_dmy:
+    displayName: Due
+  formula.card_project:
+    displayName: Project
+  formula.card_assignee:
+    displayName: Assignee
+  note.status:
+    displayName: Status
+  note.assignee:
+    displayName: Assignee
+  note.assignee-as-written:
+    displayName: Named as
+  note.due:
+    displayName: Due
+  note.project:
+    displayName: Project
+  note.source:
+    displayName: From
+  file.mtime:
+    displayName: Last edited
+  file.ctime:
+    displayName: Created
+  formula.mtime-dmy:
+    displayName: Last edited
+  formula.ctime-dmy:
+    displayName: Created
+views:
+  - type: table
+    name: Triage
+    filters:
+      and:
+        - or:
+            - status == "todo"
+            - status == "waiting"
+            - and:
+                - status.isEmpty()
+                - done != true
+        - reviewed != true
+        - or:
+            - /(^|\[\[|\/)\d{2}-\d{2}-\d{2}-/.matches(source.toString())
+            - and:
+                - or:
+                    - source.isEmpty()
+                    - "!/(^|\\[\\[|\\/)\\d{2}-\\d{2}-\\d{2}-/.matches(source.toString())"
+                - assignee.isEmpty()
+                - '!note["assignee-as-written"].isEmpty()'
+    order:
+      - formula.todo
+      - assignee
+      - assignee-as-written
+      - status
+      - project
+      - due
+      - source
+      - formula.ctime-dmy
+    sort:
+      - property: file.ctime
+        direction: DESC
+    columnSize:
+      formula.todo: 360
+  - type: table
+    name: Mine
+    filters:
+      and:
+        - or:
+            - status == "todo"
+            - status == "waiting"
+            - and:
+                - status.isEmpty()
+                - done != true
+        - "!assignee.isEmpty()"
+        - file("50-people/" + assignee + ".md").properties["is-owner"] == true
+    groupBy:
+      property: formula.project_group
+      direction: ASC
+    order:
+      - formula.todo
+      - status
+      - assignee
+      - due
+      - formula.deadline
+      - project
+      - source
+    sort:
+      - property: due
+        direction: ASC
+    columnSize:
+      formula.todo: 360
+  - type: table
+    name: Open
+    filters:
+      or:
+        - status == "todo"
+        - status == "waiting"
+        - and:
+            - status.isEmpty()
+            - done != true
+    groupBy:
+      property: formula.project_group
+      direction: ASC
+    order:
+      - formula.todo
+      - status
+      - assignee
+      - due
+      - formula.deadline
+      - project
+      - source
+    sort:
+      - property: due
+        direction: ASC
+    columnSize:
+      formula.todo: 360
+  - type: table
+    name: Done
+    filters:
+      or:
+        - status == "done"
+        - status == "dropped"
+        - status == "discarded"
+        - and:
+            - status.isEmpty()
+            - done == true
+    groupBy:
+      property: formula.project_group
+      direction: ASC
+    order:
+      - formula.todo
+      - status
+      - assignee
+      - due
+      - project
+      - source
+      - formula.mtime-dmy
+    sort:
+      - property: file.mtime
+        direction: DESC
+    columnSize:
+      formula.todo: 360
+  - type: sb-kanban
+    name: Kanban
+    filters:
+      and:
+        - status != "dropped"
+        - status != "discarded"
+        - or:
+            - status == "todo"
+            - status == "waiting"
+            - and:
+                - status.isEmpty()
+                - done != true
+            - file.mtime >= today() - "7d"
+    order:
+      - formula.todo
+      - formula.card_project
+      - formula.card_assignee
+      - formula.due_dmy
+      - formula.deadline
+      - status
+    sort:
+      - property: due
+        direction: ASC

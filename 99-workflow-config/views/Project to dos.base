@@ -1,0 +1,65 @@
+# A project page's open to-dos (#372): each card embeds this file under its
+# To Do's heading, and `this` is that card, so it shows the to-dos whose
+# project is the card's slug, editable in place. The owner's first, then
+# somebody else's, then nobody's, each soonest deadline first. Its own file
+# rather than a view of To Dos.base, so the To Do's table does not list a view
+# that is empty there. Opened on its own it is empty: `this` is then this
+# file, which has no slug. The formulas are To Dos.base's, kept in step.
+filters:
+  and:
+    - file.inFolder("65-to-dos")
+    - file.ext == "md"
+    - type == "to-do"
+formulas:
+  # The to-do as written; a note made with "New" shows its file name. A link in
+  # the text shows as its name (`[[slug|Name]]` as Name, `[[slug]]` as slug).
+  todo: link(file.path, if(note["to-do"], note["to-do"].replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1"), file.basename))
+  # Whose it is, as a sort key: 0 the owner's, 1 somebody else's, 2 nobody's.
+  owner_rank: if(assignee.isEmpty(), 2, if(file("50-people/" + assignee + ".md") && file("50-people/" + assignee + ".md").properties["is-owner"] == true, 0, 1))
+  # Whole days to the deadline: a helper for Deadline, never a column.
+  days_left: if(due.isEmpty(), "", (date(due) - today()).days.round())
+  # How close the deadline is (#257), in words the CSS snippet colours.
+  deadline: if(due.isEmpty() || formula.is_done, "", html("<span class='sb-deadline sb-deadline-" + if(formula.days_left < 0, "late", if(formula.days_left == 0, "today", "ahead")) + "'>" + if(formula.days_left < 0, "Overdue", if(formula.days_left == 0, "Today", if(formula.days_left == 1, "In 1 day", if(formula.days_left <= 5, "In " + formula.days_left + " days", "In 5+ days")))) + "</span>"))
+  is_done: status == "done" || (status.isEmpty() && done == true)
+properties:
+  formula.todo:
+    displayName: To do
+  formula.deadline:
+    displayName: Deadline
+  note.status:
+    displayName: Status
+  note.assignee:
+    displayName: Assignee
+  note.due:
+    displayName: Due
+views:
+  - type: table
+    name: This project
+    filters:
+      and:
+        - or:
+            - status == "todo"
+            - status == "waiting"
+            - and:
+                - status.isEmpty()
+                - done != true
+        - '!project.isEmpty()'
+        - project == this.slug
+    order:
+      - formula.todo
+      - status
+      - assignee
+      - due
+      - formula.deadline
+    sort:
+      - property: formula.owner_rank
+        direction: ASC
+      - property: note.due
+        direction: ASC
+    # Narrower than the To Do's table's: a page is narrower than a tab, and at
+    # the table's widths Deadline scrolls out of sight on a laptop.
+    columnSize:
+      formula.todo: 280
+      note.status: 100
+      note.assignee: 150
+      note.due: 150

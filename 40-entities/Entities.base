@@ -1,0 +1,87 @@
+filters:
+  and:
+    - file.name == "dossier"
+    - type == "entity"
+formulas:
+  open: link(file.path, "→")
+  parentname: if(parent, if(file("40-entities/" + parent + "/dossier.md"), file("40-entities/" + parent + "/dossier.md").properties["entity-name"], parent), "")
+  grandparent: if(parent, if(file("40-entities/" + parent + "/dossier.md"), file("40-entities/" + parent + "/dossier.md").properties["parent"], ""), "")
+  grandparentname: if(formula.grandparent, if(file("40-entities/" + formula.grandparent + "/dossier.md"), file("40-entities/" + formula.grandparent + "/dossier.md").properties["entity-name"], formula.grandparent), "")
+  greatgrandparent: if(formula.grandparent, if(file("40-entities/" + formula.grandparent + "/dossier.md"), file("40-entities/" + formula.grandparent + "/dossier.md").properties["parent"], ""), "")
+  greatgrandparentname: if(formula.greatgrandparent, if(file("40-entities/" + formula.greatgrandparent + "/dossier.md"), file("40-entities/" + formula.greatgrandparent + "/dossier.md").properties["entity-name"], formula.greatgrandparent), "")
+  level: if(formula.greatgrandparent, 4, if(formula.grandparent, 3, if(parent, 2, 1)))
+  group: if(formula.greatgrandparent, formula.greatgrandparentname, if(formula.grandparent, formula.grandparentname, if(parent, formula.parentname, note["entity-name"])))
+  sortkey: if(formula.greatgrandparent, formula.greatgrandparentname + " / " + formula.grandparentname + " / " + formula.parentname + " / " + note["entity-name"], if(formula.grandparent, formula.grandparentname + " / " + formula.parentname + " / " + note["entity-name"], if(parent, formula.parentname + " / " + note["entity-name"], note["entity-name"])))
+  part-of: if(parent, link("40-entities/" + parent + "/dossier.md", formula.parentname), "")
+  name: if(formula.greatgrandparent, "      ↳ " + note["entity-name"], if(formula.grandparent, "   ↳ " + note["entity-name"], if(parent, "↳ " + note["entity-name"], note["entity-name"])))
+  owner-name: if(owner, if(file("50-people/" + owner + ".md"), file("50-people/" + owner + ".md").properties["person-name"], owner), "")
+  kind: if(note["entity-type"] == "business-unit", "Business unit", if(note["entity-type"], note["entity-type"].title(), ""))
+  state: if(status, status.title(), "")
+  last-updated-dmy: if(note["last-updated"], date(note["last-updated"]).format("DD/MM/YYYY"), "")
+properties:
+  formula.open:
+    displayName: " "
+  formula.group:
+    displayName: " "
+  formula.part-of:
+    displayName: Part of
+  note.entity-name:
+    displayName: Entity
+  formula.name:
+    displayName: Entity
+  formula.kind:
+    displayName: Type
+  formula.state:
+    displayName: Status
+  note.industry:
+    displayName: Industry
+  formula.owner-name:
+    displayName: Owner
+  note.last-updated:
+    displayName: Updated
+  formula.last-updated-dmy:
+    displayName: Updated
+views:
+  - type: table
+    name: Active
+    filters:
+      and:
+        - status == "active"
+    order:
+      - formula.open
+      - formula.name
+      - formula.part-of
+      - formula.kind
+      - industry
+      - formula.owner-name
+      - formula.last-updated-dmy
+    sort:
+      - property: formula.sortkey
+        direction: ASC
+  - type: table
+    name: All
+    order:
+      - formula.open
+      - formula.name
+      - formula.part-of
+      - formula.kind
+      - formula.state
+      - industry
+      - formula.owner-name
+      - formula.last-updated-dmy
+    sort:
+      - property: formula.sortkey
+        direction: ASC
+  - type: table
+    name: Prospects
+    filters:
+      and:
+        - status == "prospect"
+    order:
+      - formula.open
+      - entity-name
+      - industry
+      - formula.last-updated-dmy
+    sort:
+      - property: last-updated
+        direction: DESC

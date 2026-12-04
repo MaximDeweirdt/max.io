@@ -1,0 +1,247 @@
+{
+  "main": {
+    "id": "f589e29bcb6fa434",
+    "type": "split",
+    "children": [
+      {
+        "id": "a2994fc36179ae14",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "f502b5a9c77ef15a",
+            "type": "leaf",
+            "state": {
+              "type": "vault-home",
+              "state": {},
+              "icon": "home",
+              "title": "Home"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "753b0d255d5ca067",
+    "type": "split",
+    "children": [
+      {
+        "id": "fa826601de5014ba",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c9d04389abb5c8f0",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          },
+          {
+            "id": "86d458fd1df1ac34",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "00ab7dc8cd9c70bd",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "5973954c16d89651",
+            "type": "leaf",
+            "state": {
+              "type": "sb-nav",
+              "state": {},
+              "icon": "brain",
+              "title": "Second Brain"
+            }
+          }
+        ],
+        "currentTab": 3
+      }
+    ],
+    "direction": "horizontal",
+    "width": 288.70001220703125
+  },
+  "right": {
+    "id": "ab91c3bb3ad4c390",
+    "type": "split",
+    "children": [
+      {
+        "id": "3fc188cdcca4559f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "8dba507ac1a9b929",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "ccabb8bd3de445e8",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Start here.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "89b302c67e675863",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "a5dc82ea4f4299c2",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "fa5f632322c1b73c",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          },
+          {
+            "id": "64855695a47d8a56",
+            "type": "leaf",
+            "pinned": true,
+            "state": {
+              "type": "git-view",
+              "state": {},
+              "pinned": true,
+              "icon": "git-pull-request",
+              "title": "Source Control"
+            }
+          }
+        ],
+        "currentTab": 5
+      }
+    ],
+    "direction": "horizontal",
+    "width": 414.5
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": true,
+      "daily-notes:Open today's daily note": false,
+      "command-palette:Open command palette": true,
+      "bases:Create new base": true,
+      "second-brain-accelerator:Open home": false,
+      "second-brain-accelerator:Daily note": false,
+      "obsidian-git:Open Git source control": false
+    }
+  },
+  "active": "64855695a47d8a56",
+  "lastOpenFiles": [
+    "Start here.md",
+    "65-to-dos/To Dos.base",
+    "80-thoughts-ideas/Thoughts and ideas.base",
+    "60-daily-notes/Daily notes.base",
+    "30-projects/hanssens-crumbel-sap-s-4-cmes/index.md.tmp.35708.04fb7237e28c",
+    "30-projects/hanssens-crumbel-sap-s-4-cmes/change-requests-mes.md",
+    "70-resources/hanssens-crumbel/hanssens-crumbel-change-request-list-after-blueprint-v2.xlsm",
+    "70-resources/hanssens-crumbel",
+    "65-to-dos/2026-12-04-planning-long-term-of-the-hanssens-team-in-devops-check-if.md",
+    "60-daily-notes/2026-12-04.md",
+    "claude/skills/todos/SKILL.md",
+    "claude/skills/todos",
+    "65-to-dos/2026-12-03-alexander-decision-week-for-promotion.md",
+    "20-meetings/02-12-26-chocolate-tank-and-bothmer-coupling-design.md",
+    "65-to-dos/2026-12-03-handle-the-edge-case-of-an-uncoupled-tank-which-makes-it.md",
+    "60-daily-notes/2026-12-03.md",
+    "claude/scheduled_tasks.lock",
+    "50-people/xander-verplancke.md",
+    "99-workflow-config/sync-state/match-outcomes.json",
+    "99-workflow-config/sync-state/run.lock.json",
+    "90-archive/30-projects/hanssens-crumbel-montech-integration/index.md",
+    "_messages/2026-12-03-messages.md",
+    "_messages/2026-12-02-messages.md",
+    "50-people/mark-thienpont.md",
+    "50-people/matisse-de-vriendt.md",
+    "50-people/ian-fransen.md",
+    "50-people/belu-gen.md",
+    "50-people/louis-hanssens-crumbel.md",
+    "50-people/elien.md",
+    "50-people/niels.md",
+    "50-people/jeroen-bosman.md",
+    "50-people/jerome-coudron.md",
+    "50-people/tom-vander-stichele.md",
+    "50-people/kevin-debeuf.md",
+    "50-people/donovan-de-smedt.md"
+  ]
+}

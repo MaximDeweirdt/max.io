@@ -1,0 +1,99 @@
+{
+  "_readme": [
+    "Machine-read deployment config \u2014 owned by the CLI and /setup-my-brain.",
+    "Edit as text (never via Obsidian's property panel; this is not frontmatter).",
+    "timezone: the vault owner's IANA timezone name, e.g. Europe/Brussels.",
+    "owner: the vault owner's person slug in 50-people/, the join key for metrics.",
+    "account_hint: the stable id of the connector account that IS this vault's",
+    "account, copied VERBATIM from the connector's whoami (Plaud",
+    "get_current_user: id; Microsoft 365 get_me: id, the Entra object id).",
+    "Vaults bound earlier may still hold an email here; the binding gate",
+    "rewrites it to the id the next time it matches. Never a display name.",
+    "A connector whose",
+    "signed-in account does not match its hint is refused before any content",
+    "is listed. Binding a vault to an account is a conscious act: write the",
+    "hint here, explicitly.",
+    "feedback.repo: the delaware-created GitHub repo (owner/name) that /report-feedback files issues on; null until provisioning sets it.",
+    "sync.start-date: the vault's horizon (ISO date), set to the provisioning",
+    "date by /setup-my-brain and /provision-vault. No adapter ever lists,",
+    "fetches, or writes a meeting dated before it \u2014 recurring calendar series",
+    "otherwise drag in occurrences from years back. Backfilling earlier",
+    "meetings is a deliberate, interactive act, never the default.",
+    "adapters.m365.home_domains: every email domain the vault owner's own",
+    "organisation uses \u2014 get_me's mail and userPrincipalName domains are the",
+    "seed (/setup-my-brain writes them); a multi-domain organisation",
+    "(subsidiaries, legacy names) must list all of them. A meeting organised",
+    "from any other domain is hosted in another organisation's tenant, whose",
+    "Teams transcripts this account can never read \u2014 sync-recordings lists",
+    "those occurrences as external and never fetches them. Null disables the",
+    "filter (every listed occurrence is fetched).",
+    "messages: the nightly mail and Teams feed (the /sync-messages skill). Off until the owner consents; consented-at, scope and exclusions are written by the CLI only.",
+    "project-roles: the roles a project can have (a name and one holder or many), defined by you and added with /project-roles; none ship by default. Each becomes a role-<slug> property on a project. Other top-level keys starting x- are yours: the plugin keeps them untouched.",
+    "to-dos.from-meetings: which lines of a kept meeting's To Do's section become to do's \u2014 all (every line), mine (only yours; the rest stay readable in the meeting note) or off (none: only what you write in a daily note or tell Claude).",
+    "ui.defaults: your own default view (grouping, sort, filters) per page, saved from the page's command \"Save this view as my default\". Written by the plugin; edit as text only to remove one.",
+    "schedule: when the evening run and the morning recordings sync run (local time, the days, or off), as /schedule-daily-loop last set them in Claude's scheduler, and when (set-at). A record, not a setting: editing it moves no run. Run /schedule-daily-loop to change the times; it rewrites this record every time. Null means never recorded, so unknown."
+  ],
+  "config-version": 1,
+  "timezone": "Europe/Brussels",
+  "owner": "maxim-deweirdt",
+  "adapters": {
+    "inbox": {
+      "enabled": true
+    },
+    "plaud": {
+      "enabled": false,
+      "account_hint": null
+    },
+    "m365": {
+      "enabled": true,
+      "account_hint": "e99b8c13-4eb1-4238-b4ae-afc7c17b1cfe",
+      "home_domains": [
+        "delawareconsulting.com",
+        "delaware.pro"
+      ]
+    }
+  },
+  "feedback": {
+    "repo": null
+  },
+  "sync": {
+    "start-date": "2026-12-02"
+  },
+  "messages": {
+    "enabled": true,
+    "consented-at": "2026-12-03T13:00",
+    "scope": [
+      "teams-chats",
+      "inbox",
+      "sent-items",
+      "archive"
+    ],
+    "exclusions": []
+  },
+  "project-roles": [
+    {
+      "slug": "sponsor",
+      "name": "Sponsor",
+      "cardinality": "one"
+    },
+    {
+      "slug": "delivery-lead",
+      "name": "Delivery lead",
+      "cardinality": "one"
+    },
+    {
+      "slug": "key-stakeholders",
+      "name": "Key stakeholders",
+      "cardinality": "many"
+    },
+    {
+      "slug": "project-manager",
+      "name": "Project manager",
+      "cardinality": "one"
+    }
+  ],
+  "to-dos": {
+    "from-meetings": "all"
+  },
+  "schedule": null
+}
