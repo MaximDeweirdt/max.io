@@ -1,4 +1,0 @@
-2026-12-03T11:08:07Z	evening-sync	wrote 60-daily-notes/2026-12-04.md, nothing else to do (first setup run, Microsoft 365 not connected) [stages: 6 ok, 5 off, 0 failed]
-2026-12-03T12:35:19Z	evening-sync	wrote 60-daily-notes/2026-12-04.md unchanged, nothing else to do (Microsoft 365 not yet bound to the vault) [stages: 6 ok, 5 off, 0 failed]
-2026-12-03T13:26:41Z	evening-sync	2026-12-03 interactive: 1 recording synced, messages 2 logs, notes written for 12-03 (11 meetings) and 12-04 (6 meetings), no failed stages [stages: 10 ok, 1 off, 0 failed]
-2026-12-03T13:57:41Z	evening-sync	wrote 60-daily-notes/2026-12-04.md (6 meetings prepped), 0 recordings synced, 1 meeting confirmed, 1 project state updated, 1 entity context point, 1 person fact, 0 decisions [stages: 10 ok, 1 off, 0 failed]

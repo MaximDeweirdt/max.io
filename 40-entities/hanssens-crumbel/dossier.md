@@ -8,8 +8,8 @@ industry:
 owner: maxim-deweirdt
 colour: blue
 created: 2026-12-02
-last-updated: 2026-12-03
-entity-updated: 2026-12-03T14:55
+last-updated: 2026-12-07
+entity-updated: 2026-12-07T10:12
 ---
 
 # Hanssens Crumbel
@@ -56,6 +56,7 @@ LIMIT 20
 
 ### Dynamics
 
+- **2026-12-04 — Microservice readiness for MES testing:** The microservice now handles the happy flows and the team is asking when testing from MES can start; Alexander plans to sit with Anton and Louis the following Tuesday to make it testable. (chat · [[_messages/2026-12-04-messages|4 Dec]])
 - **2026-12-02 — Chocolate tank and bothmer coupling design:** Open debate on one combined coupling event versus separate events, with flexibility as the argument for separate ones; several design points left open. (meeting · [[02-12-26-chocolate-tank-and-bothmer-coupling-design]])
 
 ## Sensitivities

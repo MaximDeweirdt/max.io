@@ -10,9 +10,9 @@ created: 2026-12-02
 last-updated: 2026-12-02
 meetings-7d: 0
 meetings-30d: 0
-messages-7d: 8
-messages-30d: 8
-person-updated: 2026-12-03T14:55
+messages-7d: 21
+messages-30d: 21
+person-updated: 2026-12-07T10:12
 ---
 
 # Kim Clement

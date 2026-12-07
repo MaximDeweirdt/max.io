@@ -9,23 +9,27 @@ owner: maxim-deweirdt
 parent:
 stakeholders: []
 created: 2026-12-03
-last-updated: 2026-12-03
+last-updated: 2026-12-07
 meetings-7d: 0
 meetings-30d: 0
 key-people: []
 next-milestone:
 next-milestone-date:
+state-updated: 2026-12-07T10:13
+stage: "Newly created; no meetings filed yet. Group chat shows a sync with Materialize planned for Tuesday 8 December."
 ---
 
 # KNODI
 
-> [!summary] Where it stands — 3 December
-> - **Stage** — _newly created; awaiting first meeting or intake_
+> [!summary] Where it stands — 7 December
+> - **Stage** — Newly created; no meetings filed yet. Group chat shows a sync with Materialize planned for Tuesday 8 December.
 > - **Defining decision** — _none yet_
 
 ## Coming up
 
-_none scheduled_
+| When | What |
+|---|---|
+| Tue 8 Dec | Sync with Materialize; Ruben misses the first half hour (workshop). (chat · [[_messages/2026-12-07-messages\|7 Dec]]) |
 
 ## To Do's
 
@@ -71,5 +75,5 @@ Reference material for the evening run and for when you need the detail. Folded 
 > - _none yet_
 
 > [!info]- Context
-> - **Contacts** — _none yet_
-> - **Source** — _none yet_
+> - **Contacts** — [[50-people/kim-clement|Kim Clement]], [[50-people/mark-thienpont|Mark Thienpont]] (KNODI group chat)
+> - **Source** — KNODI group chat (7 Dec)

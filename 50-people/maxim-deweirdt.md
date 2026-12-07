@@ -1,7 +1,7 @@
 ---
 person-name: "Maxim Deweirdt"
 slug: maxim-deweirdt
-email:
+email: maxim_deweirdt@hotmail.com
 relationship:
 entity: delaware
 role:
