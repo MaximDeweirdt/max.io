@@ -2,8 +2,8 @@
 person-name: "Thierry Dolet"
 slug: thierry-dolet
 email: thierry.dolet@delaware.pro
-relationship:
-entity:
+relationship: colleague
+entity: delaware
 role:
 projects: []
 created: 2026-12-07

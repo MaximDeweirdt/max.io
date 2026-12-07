@@ -2,8 +2,8 @@
 person-name: "Wout Van Steenbergen"
 slug: wout-van-steenbergen
 email: wout.vansteenbergen@delaware.pro
-relationship:
-entity:
+relationship: colleague
+entity: delaware
 role:
 projects: []
 created: 2026-12-07

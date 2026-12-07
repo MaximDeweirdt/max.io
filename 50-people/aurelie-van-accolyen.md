@@ -2,8 +2,8 @@
 person-name: "Aurélie Van Accolyen"
 slug: aurelie-van-accolyen
 email: aurelie.vanaccolyen@delaware.pro
-relationship:
-entity:
+relationship: colleague
+entity: delaware
 role:
 projects: []
 created: 2026-12-07

@@ -5,7 +5,7 @@ project:
 due:
 assignee: rens-bonnez
 assignee-as-written: "Rens Bonnez"
-status: todo
+status: discarded
 done: false
 reviewed: false
 source: "[[03-12-26-connected-manufacturing-year-end-team-meeting]]"

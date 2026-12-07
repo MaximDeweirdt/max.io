@@ -1,13 +1,13 @@
 {
  "version": 1,
- "plan_id": "e678c79698a6d53d299247c5f5079b1b09ab32f99c056a912acd25f8dffef00c",
- "applied": "2026-12-04T12:24:23Z",
+ "plan_id": "2b3dee8e5278c6e2549e300aee70ca17a0cc3e3432151ac640d8e8e366e12b1b",
+ "applied": "2026-12-07T09:31:49Z",
  "notes": [
   {
-   "path": "65-to-dos/2026-12-03-alexander-decision-week-for-promotion.md",
-   "before": "LS0tCnR5cGU6IHRvLWRvCnRvLWRvOiBBbGV4YW5kZXIgZGVjaXNpb24gd2VlayBmb3IgcHJvbW90aW9uCnByb2plY3Q6CmR1ZTogMjAyNi0xMi0wNAphc3NpZ25lZTogbWF4aW0tZGV3ZWlyZHQKc3RhdHVzOiB0b2RvCmRvbmU6IGZhbHNlCmNyZWF0ZWQ6IDIwMjYtMTItMDMKLS0tCgojIyBTb3VyY2VzIFVzZWQKCi0gW1thbGV4YW5kZXItY2V1bGUtMjAyNi1mZWVkYmFjay1zeW50aGVzaXNdXQotIFtbYWxleGFuZGVyLWNldWxlLXJldmlldy1zdW1tYXJ5LTIwMjYtY3ljbGUtMV1dCi0gW1thbGV4YW5kZXItY2V1bGUtcmV2aWV3LXN1bW1hcnktMjAyNi1jeWNsZS0yXV0KLSBbW2FsZXhhbmRlci1jZXVsZS1yZXZpZXctc3VtbWFyeS0yMDI2LWN5Y2xlLTNdXQo=",
-   "before_sha": "b9591ea50177ae9feae6eba809d52fcfdd0a81d7561654fb4e15ec2d97f9636c",
-   "after_sha": "2773476aa8e878e216a6036edf489b0c09336fa195b683c4d49491aa283a3b50"
+   "path": "65-to-dos/2026-12-03-handle-the-edge-case-of-an-uncoupled-tank-which-makes-it.md",
+   "before": "LS0tCnR5cGU6IHRvLWRvCnRvLWRvOiAiSGFuZGxlIHRoZSBlZGdlIGNhc2Ugb2YgYW4gdW5jb3VwbGVkIHRhbmssIHdoaWNoIG1ha2VzIGl0IGRpZmZpY3VsdCBmb3IgdGhlIGJvdHRvbWVyIHRvIGJvb2sgZXZlcnl0aGluZyBiYWNrIHRvIHRoZSB0YW5rIgpwcm9qZWN0OgpkdWU6CmFzc2lnbmVlOiBtYXhpbS1kZXdlaXJkdApzdGF0dXM6IHRvZG8KZG9uZTogZmFsc2UKY3JlYXRlZDogMjAyNi0xMi0wMwotLS0K",
+   "before_sha": "e7bf5ab3e8c523c4972a22e39199e5a70894918c03efaca190f1c5dd69273061",
+   "after_sha": "f445fad138b7c18c1be1b70ee8ca13525f7e6bdab96c0ae47020ebbb982f2fb5"
   }
  ]
 }

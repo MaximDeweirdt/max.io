@@ -2,7 +2,7 @@
 person-name: "Louis Delmote"
 slug: louis-delmote
 email: louis.delmote@delaware.pro
-relationship:
+relationship: colleague
 entity: delaware
 role:
 projects: []

@@ -2,7 +2,7 @@
 person-name: "Jérôme Coudron"
 slug: jerome-coudron
 email: jerome.coudron@delaware.pro
-relationship:
+relationship: colleague
 entity: delaware
 role:
 projects: []

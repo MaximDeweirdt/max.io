@@ -2,7 +2,7 @@
 person-name: "Mark Thienpont"
 slug: mark-thienpont
 email: mark.thienpont@delaware.pro
-relationship:
+relationship: colleague
 entity: delaware
 role:
 projects: []

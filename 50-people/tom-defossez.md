@@ -2,8 +2,8 @@
 person-name: "Tom Defossez"
 slug: tom-defossez
 email: tom.defossez@delaware.pro
-relationship:
-entity:
+relationship: colleague
+entity: delaware
 role:
 projects: []
 created: 2026-12-07

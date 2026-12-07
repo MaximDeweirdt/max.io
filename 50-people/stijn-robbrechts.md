@@ -2,7 +2,7 @@
 person-name: "Stijn Robbrechts"
 slug: stijn-robbrechts
 email:
-relationship:
+relationship: colleague
 entity: delaware
 role:
 projects: [decospan-sap-dm]

@@ -2,7 +2,7 @@
 person-name: "Belu Gen"
 slug: belu-gen
 email: belu-gen-3.09@delaware.pro
-relationship:
+relationship: colleague
 entity: delaware
 role:
 projects: []

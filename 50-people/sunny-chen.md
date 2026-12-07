@@ -2,8 +2,8 @@
 person-name: "Sunny Chen"
 slug: sunny-chen
 email: sunny.chen@delaware.pro
-relationship:
-entity:
+relationship: colleague
+entity: delaware
 role:
 projects: []
 created: 2026-12-07

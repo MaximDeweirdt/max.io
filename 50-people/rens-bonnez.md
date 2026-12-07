@@ -2,7 +2,7 @@
 person-name: "Rens Bonnez"
 slug: rens-bonnez
 email: rens.bonnez@delaware.pro
-relationship:
+relationship: colleague
 entity: delaware
 role:
 projects: []

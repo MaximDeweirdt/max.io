@@ -1,17 +1,44 @@
 ---
 date: 2026-12-03T15:00
 type: meeting
-calendar-subject: "CM team meeting"
+calendar-subject: CM team meeting
 calendar_match: true
-attendees: [maxim-deweirdt, tom-defossez, alexander-ceule, andy-lievens, aurelie-van-accolyen, cedric-vanrykel, donovan-de-smedt, dries-de-henau, ian-fransen, kim-clement, koen-de-borle, matthias-clarysse, paulien-bellekens, remi-krick, rens-bonnez, sam-vanden-berghe, simon-nuttin, steven-oste, sunny-chen, thierry-dolet, xavier-claude, zacharia-john, wout-van-steenbergen]
+attendees:
+  - maxim-deweirdt
+  - tom-defossez
+  - alexander-ceule
+  - andy-lievens
+  - aurelie-van-accolyen
+  - cedric-vanrykel
+  - donovan-de-smedt
+  - dries-de-henau
+  - ian-fransen
+  - kim-clement
+  - koen-de-borle
+  - matthias-clarysse
+  - paulien-bellekens
+  - remi-krick
+  - rens-bonnez
+  - sam-vanden-berghe
+  - simon-nuttin
+  - steven-oste
+  - sunny-chen
+  - thierry-dolet
+  - xavier-claude
+  - zacharia-john
+  - wout-van-steenbergen
 projects: []
-entities: [delaware]
+entities:
+  - delaware
 review_status: needs-review
 reviewed: false
-archived: false
+archived: true
 items-at-ingest: true
 confidence: low
-confidence-reasons: ["calendar-match-high", "no-project-match", "new-attendees:15"]
+confidence-reasons:
+  - calendar-match-high
+  - no-project-match
+  - new-attendees:15
 recording-duration: 130
 source: teams
 source-recording-id: m365:fc405fe832533d69

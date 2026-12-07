@@ -2,7 +2,7 @@
 person-name: "Matisse De Vriendt"
 slug: matisse-de-vriendt
 email: matisse.devriendt@delaware.pro
-relationship:
+relationship: colleague
 entity: delaware
 role:
 projects: []

@@ -2,7 +2,7 @@
 person-name: "Tom Vander Stichele"
 slug: tom-vander-stichele
 email: tom.vanderstichele@delaware.pro
-relationship:
+relationship: colleague
 entity: delaware
 role:
 projects: []

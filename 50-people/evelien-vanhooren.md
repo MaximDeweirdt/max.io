@@ -2,7 +2,7 @@
 person-name: "Evelien Vanhooren"
 slug: evelien-vanhooren
 email:
-relationship:
+relationship: colleague
 entity: delaware
 role:
 projects: [hanssens-crumbel-sap-s-4-cmes]

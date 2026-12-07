@@ -2,7 +2,7 @@
 person-name: "Anton Coppens"
 slug: anton-coppens
 email: anton.coppens@delaware.pro
-relationship:
+relationship: colleague
 entity: delaware
 role:
 projects: []

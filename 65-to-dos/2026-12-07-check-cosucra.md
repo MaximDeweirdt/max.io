@@ -2,7 +2,7 @@
 type: to-do
 to-do: "Check Cosucra"
 project:
-due:
+due: 2026-12-08
 assignee: maxim-deweirdt
 status: todo
 done: false

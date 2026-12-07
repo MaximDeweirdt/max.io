@@ -2,8 +2,8 @@
 person-name: "Paulien Bellekens"
 slug: paulien-bellekens
 email: paulien.bellekens@delaware.pro
-relationship:
-entity:
+relationship: colleague
+entity: delaware
 role:
 projects: []
 created: 2026-12-07

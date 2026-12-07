@@ -2,7 +2,7 @@
 person-name: "Donovan De Smedt"
 slug: donovan-de-smedt
 email: donovan.desmedt@delaware.pro
-relationship:
+relationship: colleague
 entity: delaware
 role:
 projects: []

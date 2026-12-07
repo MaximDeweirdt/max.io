@@ -2,8 +2,8 @@
 person-name: "Xavier Claude"
 slug: xavier-claude
 email: xavier.claude@delaware.pro
-relationship:
-entity:
+relationship: colleague
+entity: delaware
 role:
 projects: []
 created: 2026-12-07

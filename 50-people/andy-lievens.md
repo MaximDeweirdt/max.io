@@ -2,7 +2,7 @@
 person-name: "Andy Lievens"
 slug: andy-lievens
 email: andy.lievens@delaware.pro
-relationship:
+relationship: colleague
 entity: delaware
 role:
 projects: [delaware-sap-dm-delaware]

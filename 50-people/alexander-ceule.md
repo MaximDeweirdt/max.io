@@ -2,7 +2,7 @@
 person-name: "Alexander Ceule"
 slug: alexander-ceule
 email: alexander.ceule@delaware.pro
-relationship:
+relationship: colleague
 entity: delaware
 role:
 projects: [hanssens-crumbel-sap-s-4-cmes]

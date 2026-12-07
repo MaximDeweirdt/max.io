@@ -2,7 +2,7 @@
 person-name: "Ian Franssen"
 slug: ian-franssen
 email:
-relationship:
+relationship: colleague
 entity: delaware
 role:
 projects: []

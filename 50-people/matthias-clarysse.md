@@ -2,7 +2,7 @@
 person-name: "Matthias Clarysse"
 slug: matthias-clarysse
 email: matthias.clarysse@delaware.pro
-relationship:
+relationship: colleague
 entity: delaware
 role:
 projects: [decospan-sap-dm]

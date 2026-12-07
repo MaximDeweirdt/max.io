@@ -2,8 +2,8 @@
 person-name: "Sam Vanden Berghe"
 slug: sam-vanden-berghe
 email: sam.vandenberghe@delaware.pro
-relationship:
-entity:
+relationship: colleague
+entity: delaware
 role:
 projects: []
 created: 2026-12-07

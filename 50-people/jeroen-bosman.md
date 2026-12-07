@@ -2,7 +2,7 @@
 person-name: "Jeroen Bosman"
 slug: jeroen-bosman
 email: jeroen.bosman@delaware.pro
-relationship:
+relationship: colleague
 entity: delaware
 role:
 projects: []

@@ -2,8 +2,8 @@
 person-name: "Xander Verplancke"
 slug: xander-verplancke
 email: xander.verplancke@delaware.pro
-relationship:
-entity:
+relationship: colleague
+entity: delaware
 role:
 projects: []
 created: 2026-12-03

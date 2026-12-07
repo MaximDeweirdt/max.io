@@ -2,8 +2,8 @@
 person-name: "Koen De Borle"
 slug: koen-de-borle
 email: koen.deborle@delaware.pro
-relationship:
-entity:
+relationship: colleague
+entity: delaware
 role:
 projects: []
 created: 2026-12-07

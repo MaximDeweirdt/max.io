@@ -1,17 +1,23 @@
 ---
 date: 2026-12-04T15:30
 type: meeting
-calendar-subject: "AI value series | Our second brain accelerator to supercharge yourself and customers!"
+calendar-subject: AI value series | Our second brain accelerator to supercharge yourself and customers!
 calendar_match: true
-attendees: [maxim-deweirdt, xander-verplancke]
+attendees:
+  - maxim-deweirdt
+  - xander-verplancke
 projects: []
-entities: [delaware]
+entities:
+  - delaware
 review_status: needs-review
 reviewed: false
-archived: false
+archived: true
 items-at-ingest: true
 confidence: low
-confidence-reasons: ["calendar-match-high", "no-project-match", "all-attendees-known"]
+confidence-reasons:
+  - calendar-match-high
+  - no-project-match
+  - all-attendees-known
 recording-duration: 22
 source: manual
 source-recording-id: inbox:8f4ceb29c03fc138

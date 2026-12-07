@@ -2,7 +2,7 @@
 person-name: "Kevin Debeuf"
 slug: kevin-debeuf
 email: kevin.debeuf@delaware.pro
-relationship:
+relationship: colleague
 entity: delaware
 role:
 projects: []

@@ -2,7 +2,7 @@
 person-name: "Yann Provoost"
 slug: yann-provoost
 email: yann.provoost@delaware.pro
-relationship:
+relationship: colleague
 entity: delaware
 role:
 projects: [hanssens-crumbel-sap-s-4-cmes]

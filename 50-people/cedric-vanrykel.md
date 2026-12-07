@@ -2,8 +2,8 @@
 person-name: "Cédric Vanrykel"
 slug: cedric-vanrykel
 email: cedric.vanrykel@delaware.pro
-relationship:
-entity:
+relationship: colleague
+entity: delaware
 role:
 projects: []
 created: 2026-12-07
