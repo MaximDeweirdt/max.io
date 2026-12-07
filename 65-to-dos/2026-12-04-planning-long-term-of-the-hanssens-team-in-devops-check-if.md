@@ -2,7 +2,7 @@
 type: to-do
 to-do: "Planning long term of the Hanssens team in DevOPS, check if all CRs are mapped and create a structure to follow up"
 project: hanssens-crumbel-sap-s-4-cmes
-due: 2026-12-04
+due: 2026-12-07
 assignee: maxim-deweirdt
 status: todo
 done: false
