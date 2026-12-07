@@ -8,3 +8,9 @@ status: todo
 done: false
 created: 2026-12-07
 ---
+
+## Prep material
+
+- [[prep-sap-mii-to-dm-cmes-roadmap]]: draft storyline and mapping table
+- [[nexuscompose-itot-architecture]]: Factory of the Future / IT-OT architecture deck, storyline summary
+- [[sap-dev-ai-lifecycle]]: SAP Development AI Lifecycle deck (wren, the Machine), storyline summary
