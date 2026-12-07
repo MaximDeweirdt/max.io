@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "a2994fc36179ae14",
+        "id": "124c2ae7a370c42d",
         "type": "tabs",
         "children": [
           {
-            "id": "f502b5a9c77ef15a",
+            "id": "97c40144d33b07ad",
             "type": "leaf",
             "state": {
               "type": "split-diff-view",
               "state": {
-                "aFile": ".obsidian/plugins/obsidian-git/data.json",
-                "bFile": ".obsidian/plugins/obsidian-git/data.json",
+                "aFile": "50-people/dries-de-henau.md",
+                "bFile": "50-people/dries-de-henau.md",
                 "aRef": ""
               },
               "icon": "diff",
-              "title": "Diff: data.json  (Working Tree)"
+              "title": "Diff: dries-de-henau  (Working Tree)"
             }
           }
         ]
@@ -90,11 +90,11 @@
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
-    "width": 288.70001220703125
+    "width": 200
   },
   "right": {
     "id": "ab91c3bb3ad4c390",
@@ -110,6 +110,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "50-people/alexander-ceule.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -128,7 +129,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Start here.md",
+                "file": "50-people/alexander-ceule.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -196,7 +197,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 414.5
+    "width": 315.0999755859375
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -210,42 +211,43 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "f502b5a9c77ef15a",
+  "active": "97c40144d33b07ad",
   "lastOpenFiles": [
-    "Start here.md",
-    "65-to-dos/To Dos.base",
-    "80-thoughts-ideas/Thoughts and ideas.base",
-    "60-daily-notes/Daily notes.base",
-    "30-projects/hanssens-crumbel-sap-s-4-cmes/index.md.tmp.35708.04fb7237e28c",
-    "30-projects/hanssens-crumbel-sap-s-4-cmes/change-requests-mes.md",
-    "70-resources/hanssens-crumbel/hanssens-crumbel-change-request-list-after-blueprint-v2.xlsm",
-    "70-resources/hanssens-crumbel",
-    "65-to-dos/2026-12-04-planning-long-term-of-the-hanssens-team-in-devops-check-if.md",
-    "60-daily-notes/2026-12-04.md",
-    "claude/skills/todos/SKILL.md",
-    "claude/skills/todos",
-    "65-to-dos/2026-12-03-alexander-decision-week-for-promotion.md",
-    "20-meetings/02-12-26-chocolate-tank-and-bothmer-coupling-design.md",
-    "65-to-dos/2026-12-03-handle-the-edge-case-of-an-uncoupled-tank-which-makes-it.md",
-    "60-daily-notes/2026-12-03.md",
-    "claude/scheduled_tasks.lock",
-    "50-people/xander-verplancke.md",
-    "99-workflow-config/sync-state/match-outcomes.json",
+    "99-workflow-config/sync-state/last-sync.json",
+    "65-to-dos/2026-12-03-present-the-edge-tech-solution-vision-to-the-team.md",
+    "99-workflow-config/sync-state/match-pending/03-12-26-connected-manufacturing-year-end-team-meeting.json",
+    "20-meetings/03-12-26-connected-manufacturing-year-end-team-meeting.md",
+    "50-people/wout-van-steenbergen.md",
+    "50-people/zacharia-john.md",
+    "50-people/xavier-claude.md",
+    "50-people/thierry-dolet.md",
+    "50-people/sunny-chen.md",
+    "50-people/steven-oste.md",
+    "50-people/simon-nuttin.md",
+    "50-people/sam-vanden-berghe.md",
+    "50-people/remi-krick.md",
+    "50-people/paulien-bellekens.md",
+    "50-people/koen-de-borle.md",
+    "50-people/dries-de-henau.md",
+    "50-people/cedric-vanrykel.md",
+    "50-people/aurelie-van-accolyen.md",
+    "50-people/tom-defossez.md",
+    "65-to-dos/2026-12-07-go-through-calm-tasks.md",
+    "65-to-dos/2026-12-07-check-cosucra.md",
+    "65-to-dos/2026-12-07-fill-in-timesheet.md",
+    "65-to-dos/2026-12-07-prep-sap-mii-to-sap-dm-cmes-roadmap-for-the-meeting-on.md",
     "99-workflow-config/sync-state/run.lock.json",
-    "90-archive/30-projects/hanssens-crumbel-montech-integration/index.md",
-    "_messages/2026-12-03-messages.md",
-    "_messages/2026-12-02-messages.md",
-    "50-people/mark-thienpont.md",
-    "50-people/matisse-de-vriendt.md",
-    "50-people/ian-fransen.md",
-    "50-people/belu-gen.md",
-    "50-people/louis-hanssens-crumbel.md",
-    "50-people/elien.md",
-    "50-people/niels.md",
-    "50-people/jeroen-bosman.md",
-    "50-people/jerome-coudron.md",
-    "50-people/tom-vander-stichele.md",
-    "50-people/kevin-debeuf.md",
-    "50-people/donovan-de-smedt.md"
+    "30-projects/hanssens-crumbel-sap-s-4-cmes/change-requests/CR113-operation-text-instructions.md",
+    "70-resources/sedQMZHfZ",
+    "70-resources/features-oversight-dashboard.html",
+    "30-projects/hanssens-crumbel-sap-s-4-cmes/change-requests/change-requests-mes.md",
+    "30-projects/hanssens-crumbel-sap-s-4-cmes/change-requests/CR153-manuele-registratie-operator.md",
+    "30-projects/hanssens-crumbel-sap-s-4-cmes/change-requests/CR155-wegen-van-trotec.md",
+    "30-projects/hanssens-crumbel-sap-s-4-cmes/change-requests/sedIEtwW4",
+    "30-projects/hanssens-crumbel-sap-s-4-cmes/change-requests/sedRSzTpO",
+    "30-projects/hanssens-crumbel-sap-s-4-cmes/change-requests/sedpTrF6j",
+    "30-projects/hanssens-crumbel-sap-s-4-cmes/change-requests/sedakUpM7",
+    "30-projects/hanssens-crumbel-sap-s-4-cmes/change-requests/sedMwUkKJ",
+    "30-projects/hanssens-crumbel-sap-s-4-cmes/change-requests/sedEfaEAe"
   ]
 }

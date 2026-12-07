@@ -12,4 +12,4 @@ created: 2026-12-04
 ## Reference
 
 - CR list: [[70-resources/hanssens-crumbel/hanssens-crumbel-change-request-list-after-blueprint-v2.xlsm|Change request list after blueprint V2]] (full list)
-- MES CRs extracted: [[30-projects/hanssens-crumbel-sap-s-4-cmes/change-requests-mes|MES change requests]]
+- MES CRs extracted: [[30-projects/hanssens-crumbel-sap-s-4-cmes/change-requests/change-requests-mes|MES change requests]]

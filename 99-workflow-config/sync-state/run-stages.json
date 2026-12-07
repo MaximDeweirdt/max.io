@@ -1,7 +1,7 @@
 {
   "routine": "evening-sync",
-  "started_at": "2026-12-03T14:52",
-  "closed": true,
+  "started_at": "2026-12-07T09:58",
+  "closed": false,
   "required": [
     "harvest",
     "sync-inbox",
@@ -19,58 +19,22 @@
     "harvest": {
       "outcome": "ok",
       "reason": null,
-      "at": "2026-12-03T14:52"
+      "at": "2026-12-07T09:59"
     },
     "sync-inbox": {
       "outcome": "ok",
       "reason": null,
-      "at": "2026-12-03T14:53"
+      "at": "2026-12-07T10:01"
     },
     "sync-plaud": {
       "outcome": "off",
       "reason": "adapters.plaud.enabled is false",
-      "at": "2026-12-03T14:53"
+      "at": "2026-12-07T10:01"
     },
     "sync-m365": {
       "outcome": "ok",
       "reason": null,
-      "at": "2026-12-03T14:54"
-    },
-    "calendar": {
-      "outcome": "ok",
-      "reason": null,
-      "at": "2026-12-03T14:54"
-    },
-    "messages": {
-      "outcome": "ok",
-      "reason": null,
-      "at": "2026-12-03T14:54"
-    },
-    "refresh": {
-      "outcome": "ok",
-      "reason": null,
-      "at": "2026-12-03T14:55"
-    },
-    "projects": {
-      "outcome": "ok",
-      "reason": null,
-      "at": "2026-12-03T14:56"
-    },
-    "message-items": {
-      "outcome": "ok",
-      "reason": null,
-      "at": "2026-12-03T14:57"
-    },
-    "daily-note": {
-      "outcome": "ok",
-      "reason": null,
-      "at": "2026-12-03T14:57"
-    },
-    "verify": {
-      "outcome": "ok",
-      "reason": null,
-      "at": "2026-12-03T14:57"
+      "at": "2026-12-07T10:06"
     }
-  },
-  "closed_at": "2026-12-03T14:57"
+  }
 }
