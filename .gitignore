@@ -2,3 +2,5 @@
 99-workflow-config/logs/routine-runs.log
 
 99-workflow-config/sync-state/to-do-set-undo.json
+
+.obsidian/plugins/second-brain-accelerator/data.json
