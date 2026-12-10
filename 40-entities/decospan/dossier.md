@@ -9,6 +9,7 @@ owner: maxim-deweirdt
 colour: magenta
 created: 2026-12-02
 last-updated: 2026-12-02
+entity-updated: 2026-12-09T09:09
 ---
 
 # Decospan

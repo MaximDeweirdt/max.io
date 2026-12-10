@@ -17,7 +17,7 @@
     "fold": {
       "tri": true,
       "pulse": true,
-      "recap": false,
+      "recap": true,
       "pmore": true
     },
     "rows": 5,

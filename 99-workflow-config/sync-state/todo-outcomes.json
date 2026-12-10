@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "lines": [
+    {
+      "meeting": "03-12-26-connected-manufacturing-year-end-team-meeting",
+      "id": "4c911bbe77f5",
+      "text": "present the Edge Tech solution vision to the team",
+      "whose": "other",
+      "outcome": "rejected",
+      "how": "discarded",
+      "date": "2026-12-08"
+    }
+  ],
+  "suggested": {}
+}

@@ -4,7 +4,7 @@ to-do: "Handle the edge case of an uncoupled tank, which makes it difficult for 
 project:
 due: 2026-12-07
 assignee: maxim-deweirdt
-status: todo
-done: false
+status: done
+done: true
 created: 2026-12-03
 ---

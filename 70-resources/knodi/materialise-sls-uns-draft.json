@@ -1,9 +1,9 @@
 {
-  "version": "2.1-draft",
+  "version": "2.2-draft",
   "lastModified": "2026-12-07T00:00:00Z",
   "status": "DRAFT - structure is based on the Bekaert UNS JSON (v2.0). All tags, ranges, rules, correlations and scenarios are ASSUMPTIONS from the KNODI Materialise use-case slides (workshop 30/09/2026) and must be validated with a Materialise process expert.",
   "namespaceUri": "http://VirtualUNS.com/uns",
-  "description": "Materialise - PP in SLS on 3 Sindoh machines (simulated, synthetic data only). Extends the Bekaert tree with simulator blocks: mqtt, rules, correlations, scenarios, actionGraph. Customer-confidential data (3D parts, snapshots, job files) is never part of this model.",
+  "description": "Materialise - PP in SLS on 3 Sindoh machines (simulated, synthetic data only). Each Sindoh is split into the 8 sub-divisions of the SLS machine diagram (heaters, build chamber, powder delivery system, printed part, recoater, laser beam, X-Y scanning mirror, laser) plus build job state and room environment. Extends the Bekaert tree with simulator blocks: mqtt, rules, correlations, scenarios, actionGraph. Customer-confidential data (3D parts, snapshots, job files) is never part of this model.",
   "mqtt": {
     "broker": "monstermq",
     "env": "DEV",
@@ -143,7 +143,7 @@
                         "id": "mt000001-0000-4000-8000-00000000000e",
                         "name": "heaters",
                         "type": "workUnit",
-                        "description": "IR heaters above the bed and around the build chamber",
+                        "description": "[Diagram 1] Heaters on Sindoh 01: powder surface (top) and build chamber heating.",
                         "tags": [
                           {
                             "id": "mt000001-0000-4000-8000-00000000000b",
@@ -195,6 +195,212 @@
                             "simulation": {
                               "profile": "power_kw"
                             }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000070",
+                            "name": "overtemp-alarm",
+                            "dataType": "Bool",
+                            "unit": "",
+                            "description": "Heater over-temperature alarm",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "event",
+                            "simulation": {
+                              "profile": "boolean_alarm"
+                            }
+                          }
+                        ],
+                        "children": []
+                      },
+                      {
+                        "id": "mt000001-0000-4000-8000-000000000073",
+                        "name": "build-chamber",
+                        "type": "workUnit",
+                        "description": "[Diagram 2] Build chamber on Sindoh 01: lowering build piston, bed surface and inert atmosphere.",
+                        "tags": [
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000071",
+                            "name": "piston-position",
+                            "dataType": "Float",
+                            "unit": "mm",
+                            "description": "Build piston depth, lowers one layer thickness per layer",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "level"
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000072",
+                            "name": "bed-surface-temp",
+                            "dataType": "Float",
+                            "unit": "Cel",
+                            "description": "Powder bed surface temperature",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "temperature_process",
+                              "params": {
+                                "nominal": 140.0,
+                                "min": 110.0,
+                                "max": 190.0,
+                                "noise": 0.01
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-00000000001f",
+                            "name": "oxygen-level",
+                            "dataType": "Float",
+                            "unit": "%",
+                            "description": "Oxygen level in the build chamber (inert atmosphere)",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 2.0,
+                                "min": 0.0,
+                                "max": 21.0,
+                                "noise": 0.05
+                              }
+                            }
+                          }
+                        ],
+                        "children": []
+                      },
+                      {
+                        "id": "mt000001-0000-4000-8000-000000000016",
+                        "name": "powder-delivery",
+                        "type": "workUnit",
+                        "description": "[Diagram 3] Powder delivery system on Sindoh 01: feed containers and feed pistons.",
+                        "tags": [
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000014",
+                            "name": "dosing-rate",
+                            "dataType": "Float",
+                            "unit": "%",
+                            "description": "Powder dosing relative to nominal",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 100.0,
+                                "min": 70.0,
+                                "max": 130.0,
+                                "noise": 0.03
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000015",
+                            "name": "powder-level",
+                            "dataType": "Float",
+                            "unit": "%",
+                            "description": "Powder container level",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "level"
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000074",
+                            "name": "feed-piston-position",
+                            "dataType": "Float",
+                            "unit": "mm",
+                            "description": "Feed piston position (raises powder for the recoater)",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "level"
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000075",
+                            "name": "powder-temp",
+                            "dataType": "Float",
+                            "unit": "Cel",
+                            "description": "Preheated powder temperature in the feed container",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "temperature_process",
+                              "params": {
+                                "nominal": 60.0,
+                                "min": 20.0,
+                                "max": 100.0,
+                                "noise": 0.01
+                              }
+                            }
+                          }
+                        ],
+                        "children": []
+                      },
+                      {
+                        "id": "mt000001-0000-4000-8000-000000000079",
+                        "name": "printed-part",
+                        "type": "workUnit",
+                        "description": "[Diagram 4] Printed part (part cake) on Sindoh 01: state of the part being built. Part geometry and job files are never modelled.",
+                        "tags": [
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000076",
+                            "name": "part-height",
+                            "dataType": "Float",
+                            "unit": "mm",
+                            "description": "Height of the part cake built so far",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "accumulator_energy"
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000077",
+                            "name": "cake-core-temp",
+                            "dataType": "Float",
+                            "unit": "Cel",
+                            "description": "Temperature inside the part cake",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "temperature_process",
+                              "params": {
+                                "nominal": 120.0,
+                                "min": 80.0,
+                                "max": 180.0,
+                                "noise": 0.01
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000078",
+                            "name": "layer-thickness",
+                            "dataType": "Float",
+                            "unit": "mm",
+                            "description": "Layer thickness of the running build",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 0.1,
+                                "min": 0.08,
+                                "max": 0.15,
+                                "noise": 0.01
+                              }
+                            }
                           }
                         ],
                         "children": []
@@ -203,7 +409,7 @@
                         "id": "mt000001-0000-4000-8000-000000000013",
                         "name": "recoater",
                         "type": "workUnit",
-                        "description": "Recoater that spreads a new powder layer",
+                        "description": "[Diagram 5] Recoater on Sindoh 01: spreads a new powder layer.",
                         "tags": [
                           {
                             "id": "mt000001-0000-4000-8000-00000000000f",
@@ -262,41 +468,13 @@
                             "simulation": {
                               "profile": "boolean_alarm"
                             }
-                          }
-                        ],
-                        "children": []
-                      },
-                      {
-                        "id": "mt000001-0000-4000-8000-000000000016",
-                        "name": "powder-delivery",
-                        "type": "workUnit",
-                        "description": "Powder delivery system",
-                        "tags": [
-                          {
-                            "id": "mt000001-0000-4000-8000-000000000014",
-                            "name": "dosing-rate",
-                            "dataType": "Float",
-                            "unit": "%",
-                            "description": "Powder dosing relative to nominal",
-                            "access": "R",
-                            "payloadSchema": "standard",
-                            "qualifier": "data",
-                            "simulation": {
-                              "profile": "performance",
-                              "params": {
-                                "nominal": 100.0,
-                                "min": 70.0,
-                                "max": 130.0,
-                                "noise": 0.03
-                              }
-                            }
                           },
                           {
-                            "id": "mt000001-0000-4000-8000-000000000015",
-                            "name": "powder-level",
+                            "id": "mt000001-0000-4000-8000-00000000007a",
+                            "name": "recoater-position",
                             "dataType": "Float",
-                            "unit": "%",
-                            "description": "Powder container level",
+                            "unit": "mm",
+                            "description": "Recoater position along the bed",
                             "access": "R",
                             "payloadSchema": "standard",
                             "qualifier": "data",
@@ -308,10 +486,168 @@
                         "children": []
                       },
                       {
-                        "id": "mt000001-0000-4000-8000-00000000001c",
-                        "name": "laser-scanner",
+                        "id": "mt000001-0000-4000-8000-00000000007e",
+                        "name": "laser-beam",
                         "type": "workUnit",
-                        "description": "Laser and X-Y scanning mirror",
+                        "description": "[Diagram 6] Laser beam on Sindoh 01: the sintering beam as it hits the powder bed.",
+                        "tags": [
+                          {
+                            "id": "mt000001-0000-4000-8000-00000000007b",
+                            "name": "beam-on",
+                            "dataType": "Bool",
+                            "unit": "",
+                            "description": "Beam is on",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "event",
+                            "simulation": {
+                              "profile": "boolean_running"
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-00000000007c",
+                            "name": "energy-density",
+                            "dataType": "Float",
+                            "unit": "J/mm2",
+                            "description": "Applied energy density at the powder bed",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 0.3,
+                                "min": 0.1,
+                                "max": 0.6,
+                                "noise": 0.03
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-00000000007d",
+                            "name": "spot-diameter",
+                            "dataType": "Float",
+                            "unit": "mm",
+                            "description": "Beam spot diameter at the powder bed",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 0.4,
+                                "min": 0.3,
+                                "max": 0.6,
+                                "noise": 0.02
+                              }
+                            }
+                          }
+                        ],
+                        "children": []
+                      },
+                      {
+                        "id": "mt000001-0000-4000-8000-000000000082",
+                        "name": "scanning-mirror",
+                        "type": "workUnit",
+                        "description": "[Diagram 7] X-Y scanning mirror on Sindoh 01: steers the beam over the bed.",
+                        "tags": [
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000018",
+                            "name": "scan-speed",
+                            "dataType": "Float",
+                            "unit": "mm/s",
+                            "description": "Scan speed",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "flow_rate",
+                              "params": {
+                                "nominal": 5000.0,
+                                "min": 0.0,
+                                "max": 8000.0,
+                                "noise": 0.02
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-00000000007f",
+                            "name": "mirror-x-angle",
+                            "dataType": "Float",
+                            "unit": "deg",
+                            "description": "Mirror X deflection",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 0.0,
+                                "min": -15.0,
+                                "max": 15.0,
+                                "noise": 0.02
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000080",
+                            "name": "mirror-y-angle",
+                            "dataType": "Float",
+                            "unit": "deg",
+                            "description": "Mirror Y deflection",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 0.0,
+                                "min": -15.0,
+                                "max": 15.0,
+                                "noise": 0.02
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000081",
+                            "name": "mirror-temp",
+                            "dataType": "Float",
+                            "unit": "Cel",
+                            "description": "Scanner head temperature",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "temperature_process",
+                              "params": {
+                                "nominal": 35.0,
+                                "min": 20.0,
+                                "max": 60.0,
+                                "noise": 0.01
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-00000000001b",
+                            "name": "scanner-fault",
+                            "dataType": "Bool",
+                            "unit": "",
+                            "description": "Scanner fault",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "event",
+                            "simulation": {
+                              "profile": "boolean_fault"
+                            }
+                          }
+                        ],
+                        "children": []
+                      },
+                      {
+                        "id": "mt000001-0000-4000-8000-00000000001c",
+                        "name": "laser",
+                        "type": "workUnit",
+                        "description": "[Diagram 8] Laser source on Sindoh 01.",
                         "tags": [
                           {
                             "id": "mt000001-0000-4000-8000-000000000017",
@@ -333,21 +669,21 @@
                             }
                           },
                           {
-                            "id": "mt000001-0000-4000-8000-000000000018",
-                            "name": "scan-speed",
+                            "id": "mt000001-0000-4000-8000-000000000083",
+                            "name": "laser-temp",
                             "dataType": "Float",
-                            "unit": "mm/s",
-                            "description": "Scan speed",
+                            "unit": "Cel",
+                            "description": "Laser source temperature",
                             "access": "R",
                             "payloadSchema": "standard",
                             "qualifier": "data",
                             "simulation": {
-                              "profile": "flow_rate",
+                              "profile": "temperature_process",
                               "params": {
-                                "nominal": 5000.0,
-                                "min": 0.0,
-                                "max": 8000.0,
-                                "noise": 0.02
+                                "nominal": 30.0,
+                                "min": 15.0,
+                                "max": 55.0,
+                                "noise": 0.01
                               }
                             }
                           },
@@ -378,11 +714,11 @@
                             }
                           },
                           {
-                            "id": "mt000001-0000-4000-8000-00000000001b",
-                            "name": "scanner-fault",
+                            "id": "mt000001-0000-4000-8000-000000000084",
+                            "name": "laser-fault",
                             "dataType": "Bool",
                             "unit": "",
-                            "description": "Scanner fault",
+                            "description": "Laser source fault",
                             "access": "R",
                             "payloadSchema": "standard",
                             "qualifier": "event",
@@ -397,7 +733,7 @@
                         "id": "mt000001-0000-4000-8000-000000000020",
                         "name": "environment",
                         "type": "workUnit",
-                        "description": "Room conditions around Sindoh 01",
+                        "description": "Room conditions around Sindoh 01 (not part of the machine diagram).",
                         "tags": [
                           {
                             "id": "mt000001-0000-4000-8000-00000000001d",
@@ -434,25 +770,6 @@
                                 "min": 20.0,
                                 "max": 80.0,
                                 "noise": 0.03
-                              }
-                            }
-                          },
-                          {
-                            "id": "mt000001-0000-4000-8000-00000000001f",
-                            "name": "oxygen-level",
-                            "dataType": "Float",
-                            "unit": "%",
-                            "description": "Oxygen level in the build chamber",
-                            "access": "R",
-                            "payloadSchema": "standard",
-                            "qualifier": "data",
-                            "simulation": {
-                              "profile": "performance",
-                              "params": {
-                                "nominal": 2.0,
-                                "min": 0.0,
-                                "max": 21.0,
-                                "noise": 0.05
                               }
                             }
                           }
@@ -552,7 +869,7 @@
                         "id": "mt000001-0000-4000-8000-00000000002b",
                         "name": "heaters",
                         "type": "workUnit",
-                        "description": "IR heaters above the bed and around the build chamber",
+                        "description": "[Diagram 1] Heaters on Sindoh 02: powder surface (top) and build chamber heating.",
                         "tags": [
                           {
                             "id": "mt000001-0000-4000-8000-000000000028",
@@ -604,6 +921,212 @@
                             "simulation": {
                               "profile": "power_kw"
                             }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000085",
+                            "name": "overtemp-alarm",
+                            "dataType": "Bool",
+                            "unit": "",
+                            "description": "Heater over-temperature alarm",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "event",
+                            "simulation": {
+                              "profile": "boolean_alarm"
+                            }
+                          }
+                        ],
+                        "children": []
+                      },
+                      {
+                        "id": "mt000001-0000-4000-8000-000000000088",
+                        "name": "build-chamber",
+                        "type": "workUnit",
+                        "description": "[Diagram 2] Build chamber on Sindoh 02: lowering build piston, bed surface and inert atmosphere.",
+                        "tags": [
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000086",
+                            "name": "piston-position",
+                            "dataType": "Float",
+                            "unit": "mm",
+                            "description": "Build piston depth, lowers one layer thickness per layer",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "level"
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000087",
+                            "name": "bed-surface-temp",
+                            "dataType": "Float",
+                            "unit": "Cel",
+                            "description": "Powder bed surface temperature",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "temperature_process",
+                              "params": {
+                                "nominal": 140.0,
+                                "min": 110.0,
+                                "max": 190.0,
+                                "noise": 0.01
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-00000000003c",
+                            "name": "oxygen-level",
+                            "dataType": "Float",
+                            "unit": "%",
+                            "description": "Oxygen level in the build chamber (inert atmosphere)",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 2.0,
+                                "min": 0.0,
+                                "max": 21.0,
+                                "noise": 0.05
+                              }
+                            }
+                          }
+                        ],
+                        "children": []
+                      },
+                      {
+                        "id": "mt000001-0000-4000-8000-000000000033",
+                        "name": "powder-delivery",
+                        "type": "workUnit",
+                        "description": "[Diagram 3] Powder delivery system on Sindoh 02: feed containers and feed pistons.",
+                        "tags": [
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000031",
+                            "name": "dosing-rate",
+                            "dataType": "Float",
+                            "unit": "%",
+                            "description": "Powder dosing relative to nominal",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 100.0,
+                                "min": 70.0,
+                                "max": 130.0,
+                                "noise": 0.03
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000032",
+                            "name": "powder-level",
+                            "dataType": "Float",
+                            "unit": "%",
+                            "description": "Powder container level",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "level"
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000089",
+                            "name": "feed-piston-position",
+                            "dataType": "Float",
+                            "unit": "mm",
+                            "description": "Feed piston position (raises powder for the recoater)",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "level"
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-00000000008a",
+                            "name": "powder-temp",
+                            "dataType": "Float",
+                            "unit": "Cel",
+                            "description": "Preheated powder temperature in the feed container",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "temperature_process",
+                              "params": {
+                                "nominal": 60.0,
+                                "min": 20.0,
+                                "max": 100.0,
+                                "noise": 0.01
+                              }
+                            }
+                          }
+                        ],
+                        "children": []
+                      },
+                      {
+                        "id": "mt000001-0000-4000-8000-00000000008e",
+                        "name": "printed-part",
+                        "type": "workUnit",
+                        "description": "[Diagram 4] Printed part (part cake) on Sindoh 02: state of the part being built. Part geometry and job files are never modelled.",
+                        "tags": [
+                          {
+                            "id": "mt000001-0000-4000-8000-00000000008b",
+                            "name": "part-height",
+                            "dataType": "Float",
+                            "unit": "mm",
+                            "description": "Height of the part cake built so far",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "accumulator_energy"
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-00000000008c",
+                            "name": "cake-core-temp",
+                            "dataType": "Float",
+                            "unit": "Cel",
+                            "description": "Temperature inside the part cake",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "temperature_process",
+                              "params": {
+                                "nominal": 120.0,
+                                "min": 80.0,
+                                "max": 180.0,
+                                "noise": 0.01
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-00000000008d",
+                            "name": "layer-thickness",
+                            "dataType": "Float",
+                            "unit": "mm",
+                            "description": "Layer thickness of the running build",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 0.1,
+                                "min": 0.08,
+                                "max": 0.15,
+                                "noise": 0.01
+                              }
+                            }
                           }
                         ],
                         "children": []
@@ -612,7 +1135,7 @@
                         "id": "mt000001-0000-4000-8000-000000000030",
                         "name": "recoater",
                         "type": "workUnit",
-                        "description": "Recoater that spreads a new powder layer",
+                        "description": "[Diagram 5] Recoater on Sindoh 02: spreads a new powder layer.",
                         "tags": [
                           {
                             "id": "mt000001-0000-4000-8000-00000000002c",
@@ -671,41 +1194,13 @@
                             "simulation": {
                               "profile": "boolean_alarm"
                             }
-                          }
-                        ],
-                        "children": []
-                      },
-                      {
-                        "id": "mt000001-0000-4000-8000-000000000033",
-                        "name": "powder-delivery",
-                        "type": "workUnit",
-                        "description": "Powder delivery system",
-                        "tags": [
-                          {
-                            "id": "mt000001-0000-4000-8000-000000000031",
-                            "name": "dosing-rate",
-                            "dataType": "Float",
-                            "unit": "%",
-                            "description": "Powder dosing relative to nominal",
-                            "access": "R",
-                            "payloadSchema": "standard",
-                            "qualifier": "data",
-                            "simulation": {
-                              "profile": "performance",
-                              "params": {
-                                "nominal": 100.0,
-                                "min": 70.0,
-                                "max": 130.0,
-                                "noise": 0.03
-                              }
-                            }
                           },
                           {
-                            "id": "mt000001-0000-4000-8000-000000000032",
-                            "name": "powder-level",
+                            "id": "mt000001-0000-4000-8000-00000000008f",
+                            "name": "recoater-position",
                             "dataType": "Float",
-                            "unit": "%",
-                            "description": "Powder container level",
+                            "unit": "mm",
+                            "description": "Recoater position along the bed",
                             "access": "R",
                             "payloadSchema": "standard",
                             "qualifier": "data",
@@ -717,10 +1212,168 @@
                         "children": []
                       },
                       {
-                        "id": "mt000001-0000-4000-8000-000000000039",
-                        "name": "laser-scanner",
+                        "id": "mt000001-0000-4000-8000-000000000093",
+                        "name": "laser-beam",
                         "type": "workUnit",
-                        "description": "Laser and X-Y scanning mirror",
+                        "description": "[Diagram 6] Laser beam on Sindoh 02: the sintering beam as it hits the powder bed.",
+                        "tags": [
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000090",
+                            "name": "beam-on",
+                            "dataType": "Bool",
+                            "unit": "",
+                            "description": "Beam is on",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "event",
+                            "simulation": {
+                              "profile": "boolean_running"
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000091",
+                            "name": "energy-density",
+                            "dataType": "Float",
+                            "unit": "J/mm2",
+                            "description": "Applied energy density at the powder bed",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 0.3,
+                                "min": 0.1,
+                                "max": 0.6,
+                                "noise": 0.03
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000092",
+                            "name": "spot-diameter",
+                            "dataType": "Float",
+                            "unit": "mm",
+                            "description": "Beam spot diameter at the powder bed",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 0.4,
+                                "min": 0.3,
+                                "max": 0.6,
+                                "noise": 0.02
+                              }
+                            }
+                          }
+                        ],
+                        "children": []
+                      },
+                      {
+                        "id": "mt000001-0000-4000-8000-000000000097",
+                        "name": "scanning-mirror",
+                        "type": "workUnit",
+                        "description": "[Diagram 7] X-Y scanning mirror on Sindoh 02: steers the beam over the bed.",
+                        "tags": [
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000035",
+                            "name": "scan-speed",
+                            "dataType": "Float",
+                            "unit": "mm/s",
+                            "description": "Scan speed",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "flow_rate",
+                              "params": {
+                                "nominal": 5000.0,
+                                "min": 0.0,
+                                "max": 8000.0,
+                                "noise": 0.02
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000094",
+                            "name": "mirror-x-angle",
+                            "dataType": "Float",
+                            "unit": "deg",
+                            "description": "Mirror X deflection",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 0.0,
+                                "min": -15.0,
+                                "max": 15.0,
+                                "noise": 0.02
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000095",
+                            "name": "mirror-y-angle",
+                            "dataType": "Float",
+                            "unit": "deg",
+                            "description": "Mirror Y deflection",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 0.0,
+                                "min": -15.0,
+                                "max": 15.0,
+                                "noise": 0.02
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000096",
+                            "name": "mirror-temp",
+                            "dataType": "Float",
+                            "unit": "Cel",
+                            "description": "Scanner head temperature",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "temperature_process",
+                              "params": {
+                                "nominal": 35.0,
+                                "min": 20.0,
+                                "max": 60.0,
+                                "noise": 0.01
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000038",
+                            "name": "scanner-fault",
+                            "dataType": "Bool",
+                            "unit": "",
+                            "description": "Scanner fault",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "event",
+                            "simulation": {
+                              "profile": "boolean_fault"
+                            }
+                          }
+                        ],
+                        "children": []
+                      },
+                      {
+                        "id": "mt000001-0000-4000-8000-000000000039",
+                        "name": "laser",
+                        "type": "workUnit",
+                        "description": "[Diagram 8] Laser source on Sindoh 02.",
                         "tags": [
                           {
                             "id": "mt000001-0000-4000-8000-000000000034",
@@ -742,21 +1395,21 @@
                             }
                           },
                           {
-                            "id": "mt000001-0000-4000-8000-000000000035",
-                            "name": "scan-speed",
+                            "id": "mt000001-0000-4000-8000-000000000098",
+                            "name": "laser-temp",
                             "dataType": "Float",
-                            "unit": "mm/s",
-                            "description": "Scan speed",
+                            "unit": "Cel",
+                            "description": "Laser source temperature",
                             "access": "R",
                             "payloadSchema": "standard",
                             "qualifier": "data",
                             "simulation": {
-                              "profile": "flow_rate",
+                              "profile": "temperature_process",
                               "params": {
-                                "nominal": 5000.0,
-                                "min": 0.0,
-                                "max": 8000.0,
-                                "noise": 0.02
+                                "nominal": 30.0,
+                                "min": 15.0,
+                                "max": 55.0,
+                                "noise": 0.01
                               }
                             }
                           },
@@ -787,11 +1440,11 @@
                             }
                           },
                           {
-                            "id": "mt000001-0000-4000-8000-000000000038",
-                            "name": "scanner-fault",
+                            "id": "mt000001-0000-4000-8000-000000000099",
+                            "name": "laser-fault",
                             "dataType": "Bool",
                             "unit": "",
-                            "description": "Scanner fault",
+                            "description": "Laser source fault",
                             "access": "R",
                             "payloadSchema": "standard",
                             "qualifier": "event",
@@ -806,7 +1459,7 @@
                         "id": "mt000001-0000-4000-8000-00000000003d",
                         "name": "environment",
                         "type": "workUnit",
-                        "description": "Room conditions around Sindoh 02",
+                        "description": "Room conditions around Sindoh 02 (not part of the machine diagram).",
                         "tags": [
                           {
                             "id": "mt000001-0000-4000-8000-00000000003a",
@@ -843,25 +1496,6 @@
                                 "min": 20.0,
                                 "max": 80.0,
                                 "noise": 0.03
-                              }
-                            }
-                          },
-                          {
-                            "id": "mt000001-0000-4000-8000-00000000003c",
-                            "name": "oxygen-level",
-                            "dataType": "Float",
-                            "unit": "%",
-                            "description": "Oxygen level in the build chamber",
-                            "access": "R",
-                            "payloadSchema": "standard",
-                            "qualifier": "data",
-                            "simulation": {
-                              "profile": "performance",
-                              "params": {
-                                "nominal": 2.0,
-                                "min": 0.0,
-                                "max": 21.0,
-                                "noise": 0.05
                               }
                             }
                           }
@@ -961,7 +1595,7 @@
                         "id": "mt000001-0000-4000-8000-000000000048",
                         "name": "heaters",
                         "type": "workUnit",
-                        "description": "IR heaters above the bed and around the build chamber",
+                        "description": "[Diagram 1] Heaters on Sindoh 03: powder surface (top) and build chamber heating.",
                         "tags": [
                           {
                             "id": "mt000001-0000-4000-8000-000000000045",
@@ -1013,6 +1647,212 @@
                             "simulation": {
                               "profile": "power_kw"
                             }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-00000000009a",
+                            "name": "overtemp-alarm",
+                            "dataType": "Bool",
+                            "unit": "",
+                            "description": "Heater over-temperature alarm",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "event",
+                            "simulation": {
+                              "profile": "boolean_alarm"
+                            }
+                          }
+                        ],
+                        "children": []
+                      },
+                      {
+                        "id": "mt000001-0000-4000-8000-00000000009d",
+                        "name": "build-chamber",
+                        "type": "workUnit",
+                        "description": "[Diagram 2] Build chamber on Sindoh 03: lowering build piston, bed surface and inert atmosphere.",
+                        "tags": [
+                          {
+                            "id": "mt000001-0000-4000-8000-00000000009b",
+                            "name": "piston-position",
+                            "dataType": "Float",
+                            "unit": "mm",
+                            "description": "Build piston depth, lowers one layer thickness per layer",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "level"
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-00000000009c",
+                            "name": "bed-surface-temp",
+                            "dataType": "Float",
+                            "unit": "Cel",
+                            "description": "Powder bed surface temperature",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "temperature_process",
+                              "params": {
+                                "nominal": 140.0,
+                                "min": 110.0,
+                                "max": 190.0,
+                                "noise": 0.01
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000059",
+                            "name": "oxygen-level",
+                            "dataType": "Float",
+                            "unit": "%",
+                            "description": "Oxygen level in the build chamber (inert atmosphere)",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 2.0,
+                                "min": 0.0,
+                                "max": 21.0,
+                                "noise": 0.05
+                              }
+                            }
+                          }
+                        ],
+                        "children": []
+                      },
+                      {
+                        "id": "mt000001-0000-4000-8000-000000000050",
+                        "name": "powder-delivery",
+                        "type": "workUnit",
+                        "description": "[Diagram 3] Powder delivery system on Sindoh 03: feed containers and feed pistons.",
+                        "tags": [
+                          {
+                            "id": "mt000001-0000-4000-8000-00000000004e",
+                            "name": "dosing-rate",
+                            "dataType": "Float",
+                            "unit": "%",
+                            "description": "Powder dosing relative to nominal",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 100.0,
+                                "min": 70.0,
+                                "max": 130.0,
+                                "noise": 0.03
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-00000000004f",
+                            "name": "powder-level",
+                            "dataType": "Float",
+                            "unit": "%",
+                            "description": "Powder container level",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "level"
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-00000000009e",
+                            "name": "feed-piston-position",
+                            "dataType": "Float",
+                            "unit": "mm",
+                            "description": "Feed piston position (raises powder for the recoater)",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "level"
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-00000000009f",
+                            "name": "powder-temp",
+                            "dataType": "Float",
+                            "unit": "Cel",
+                            "description": "Preheated powder temperature in the feed container",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "temperature_process",
+                              "params": {
+                                "nominal": 60.0,
+                                "min": 20.0,
+                                "max": 100.0,
+                                "noise": 0.01
+                              }
+                            }
+                          }
+                        ],
+                        "children": []
+                      },
+                      {
+                        "id": "mt000001-0000-4000-8000-0000000000a3",
+                        "name": "printed-part",
+                        "type": "workUnit",
+                        "description": "[Diagram 4] Printed part (part cake) on Sindoh 03: state of the part being built. Part geometry and job files are never modelled.",
+                        "tags": [
+                          {
+                            "id": "mt000001-0000-4000-8000-0000000000a0",
+                            "name": "part-height",
+                            "dataType": "Float",
+                            "unit": "mm",
+                            "description": "Height of the part cake built so far",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "accumulator_energy"
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-0000000000a1",
+                            "name": "cake-core-temp",
+                            "dataType": "Float",
+                            "unit": "Cel",
+                            "description": "Temperature inside the part cake",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "temperature_process",
+                              "params": {
+                                "nominal": 120.0,
+                                "min": 80.0,
+                                "max": 180.0,
+                                "noise": 0.01
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-0000000000a2",
+                            "name": "layer-thickness",
+                            "dataType": "Float",
+                            "unit": "mm",
+                            "description": "Layer thickness of the running build",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 0.1,
+                                "min": 0.08,
+                                "max": 0.15,
+                                "noise": 0.01
+                              }
+                            }
                           }
                         ],
                         "children": []
@@ -1021,7 +1861,7 @@
                         "id": "mt000001-0000-4000-8000-00000000004d",
                         "name": "recoater",
                         "type": "workUnit",
-                        "description": "Recoater that spreads a new powder layer",
+                        "description": "[Diagram 5] Recoater on Sindoh 03: spreads a new powder layer.",
                         "tags": [
                           {
                             "id": "mt000001-0000-4000-8000-000000000049",
@@ -1080,41 +1920,13 @@
                             "simulation": {
                               "profile": "boolean_alarm"
                             }
-                          }
-                        ],
-                        "children": []
-                      },
-                      {
-                        "id": "mt000001-0000-4000-8000-000000000050",
-                        "name": "powder-delivery",
-                        "type": "workUnit",
-                        "description": "Powder delivery system",
-                        "tags": [
-                          {
-                            "id": "mt000001-0000-4000-8000-00000000004e",
-                            "name": "dosing-rate",
-                            "dataType": "Float",
-                            "unit": "%",
-                            "description": "Powder dosing relative to nominal",
-                            "access": "R",
-                            "payloadSchema": "standard",
-                            "qualifier": "data",
-                            "simulation": {
-                              "profile": "performance",
-                              "params": {
-                                "nominal": 100.0,
-                                "min": 70.0,
-                                "max": 130.0,
-                                "noise": 0.03
-                              }
-                            }
                           },
                           {
-                            "id": "mt000001-0000-4000-8000-00000000004f",
-                            "name": "powder-level",
+                            "id": "mt000001-0000-4000-8000-0000000000a4",
+                            "name": "recoater-position",
                             "dataType": "Float",
-                            "unit": "%",
-                            "description": "Powder container level",
+                            "unit": "mm",
+                            "description": "Recoater position along the bed",
                             "access": "R",
                             "payloadSchema": "standard",
                             "qualifier": "data",
@@ -1126,10 +1938,168 @@
                         "children": []
                       },
                       {
-                        "id": "mt000001-0000-4000-8000-000000000056",
-                        "name": "laser-scanner",
+                        "id": "mt000001-0000-4000-8000-0000000000a8",
+                        "name": "laser-beam",
                         "type": "workUnit",
-                        "description": "Laser and X-Y scanning mirror",
+                        "description": "[Diagram 6] Laser beam on Sindoh 03: the sintering beam as it hits the powder bed.",
+                        "tags": [
+                          {
+                            "id": "mt000001-0000-4000-8000-0000000000a5",
+                            "name": "beam-on",
+                            "dataType": "Bool",
+                            "unit": "",
+                            "description": "Beam is on",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "event",
+                            "simulation": {
+                              "profile": "boolean_running"
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-0000000000a6",
+                            "name": "energy-density",
+                            "dataType": "Float",
+                            "unit": "J/mm2",
+                            "description": "Applied energy density at the powder bed",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 0.3,
+                                "min": 0.1,
+                                "max": 0.6,
+                                "noise": 0.03
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-0000000000a7",
+                            "name": "spot-diameter",
+                            "dataType": "Float",
+                            "unit": "mm",
+                            "description": "Beam spot diameter at the powder bed",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 0.4,
+                                "min": 0.3,
+                                "max": 0.6,
+                                "noise": 0.02
+                              }
+                            }
+                          }
+                        ],
+                        "children": []
+                      },
+                      {
+                        "id": "mt000001-0000-4000-8000-0000000000ac",
+                        "name": "scanning-mirror",
+                        "type": "workUnit",
+                        "description": "[Diagram 7] X-Y scanning mirror on Sindoh 03: steers the beam over the bed.",
+                        "tags": [
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000052",
+                            "name": "scan-speed",
+                            "dataType": "Float",
+                            "unit": "mm/s",
+                            "description": "Scan speed",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "flow_rate",
+                              "params": {
+                                "nominal": 5000.0,
+                                "min": 0.0,
+                                "max": 8000.0,
+                                "noise": 0.02
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-0000000000a9",
+                            "name": "mirror-x-angle",
+                            "dataType": "Float",
+                            "unit": "deg",
+                            "description": "Mirror X deflection",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 0.0,
+                                "min": -15.0,
+                                "max": 15.0,
+                                "noise": 0.02
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-0000000000aa",
+                            "name": "mirror-y-angle",
+                            "dataType": "Float",
+                            "unit": "deg",
+                            "description": "Mirror Y deflection",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "performance",
+                              "params": {
+                                "nominal": 0.0,
+                                "min": -15.0,
+                                "max": 15.0,
+                                "noise": 0.02
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-0000000000ab",
+                            "name": "mirror-temp",
+                            "dataType": "Float",
+                            "unit": "Cel",
+                            "description": "Scanner head temperature",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "data",
+                            "simulation": {
+                              "profile": "temperature_process",
+                              "params": {
+                                "nominal": 35.0,
+                                "min": 20.0,
+                                "max": 60.0,
+                                "noise": 0.01
+                              }
+                            }
+                          },
+                          {
+                            "id": "mt000001-0000-4000-8000-000000000055",
+                            "name": "scanner-fault",
+                            "dataType": "Bool",
+                            "unit": "",
+                            "description": "Scanner fault",
+                            "access": "R",
+                            "payloadSchema": "standard",
+                            "qualifier": "event",
+                            "simulation": {
+                              "profile": "boolean_fault"
+                            }
+                          }
+                        ],
+                        "children": []
+                      },
+                      {
+                        "id": "mt000001-0000-4000-8000-000000000056",
+                        "name": "laser",
+                        "type": "workUnit",
+                        "description": "[Diagram 8] Laser source on Sindoh 03.",
                         "tags": [
                           {
                             "id": "mt000001-0000-4000-8000-000000000051",
@@ -1151,21 +2121,21 @@
                             }
                           },
                           {
-                            "id": "mt000001-0000-4000-8000-000000000052",
-                            "name": "scan-speed",
+                            "id": "mt000001-0000-4000-8000-0000000000ad",
+                            "name": "laser-temp",
                             "dataType": "Float",
-                            "unit": "mm/s",
-                            "description": "Scan speed",
+                            "unit": "Cel",
+                            "description": "Laser source temperature",
                             "access": "R",
                             "payloadSchema": "standard",
                             "qualifier": "data",
                             "simulation": {
-                              "profile": "flow_rate",
+                              "profile": "temperature_process",
                               "params": {
-                                "nominal": 5000.0,
-                                "min": 0.0,
-                                "max": 8000.0,
-                                "noise": 0.02
+                                "nominal": 30.0,
+                                "min": 15.0,
+                                "max": 55.0,
+                                "noise": 0.01
                               }
                             }
                           },
@@ -1196,11 +2166,11 @@
                             }
                           },
                           {
-                            "id": "mt000001-0000-4000-8000-000000000055",
-                            "name": "scanner-fault",
+                            "id": "mt000001-0000-4000-8000-0000000000ae",
+                            "name": "laser-fault",
                             "dataType": "Bool",
                             "unit": "",
-                            "description": "Scanner fault",
+                            "description": "Laser source fault",
                             "access": "R",
                             "payloadSchema": "standard",
                             "qualifier": "event",
@@ -1215,7 +2185,7 @@
                         "id": "mt000001-0000-4000-8000-00000000005a",
                         "name": "environment",
                         "type": "workUnit",
-                        "description": "Room conditions around Sindoh 03",
+                        "description": "Room conditions around Sindoh 03 (not part of the machine diagram).",
                         "tags": [
                           {
                             "id": "mt000001-0000-4000-8000-000000000057",
@@ -1252,25 +2222,6 @@
                                 "min": 20.0,
                                 "max": 80.0,
                                 "noise": 0.03
-                              }
-                            }
-                          },
-                          {
-                            "id": "mt000001-0000-4000-8000-000000000059",
-                            "name": "oxygen-level",
-                            "dataType": "Float",
-                            "unit": "%",
-                            "description": "Oxygen level in the build chamber",
-                            "access": "R",
-                            "payloadSchema": "standard",
-                            "qualifier": "data",
-                            "simulation": {
-                              "profile": "performance",
-                              "params": {
-                                "nominal": 2.0,
-                                "min": 0.0,
-                                "max": 21.0,
-                                "noise": 0.05
                               }
                             }
                           }
@@ -1561,7 +2512,7 @@
         },
         {
           "type": "rampTag",
-          "target": "sindoh-01/laser-scanner/scan-speed",
+          "target": "sindoh-01/scanning-mirror/scan-speed",
           "to": 0,
           "over_s": 10
         },
@@ -1579,7 +2530,7 @@
     {
       "id": "R2-env-out-of-spec",
       "name": "room conditions out of spec raise recoating risk",
-      "when": "sindoh-01/environment/humidity > 60 or sindoh-01/environment/oxygen-level > 5",
+      "when": "sindoh-01/environment/humidity > 60 or sindoh-01/build-chamber/oxygen-level > 5",
       "then": [
         {
           "type": "emitEvent",
@@ -1619,7 +2570,7 @@
     {
       "id": "R4-laser-degradation-maintenance",
       "name": "laser health low triggers maintenance",
-      "when": "sindoh-01/laser-scanner/laser-health < 20",
+      "when": "sindoh-01/laser/laser-health < 20",
       "then": [
         {
           "type": "emitEvent",
@@ -1651,7 +2602,7 @@
     },
     {
       "id": "C2",
-      "source": "sindoh-01/laser-scanner/scan-speed",
+      "source": "sindoh-01/scanning-mirror/scan-speed",
       "target": "sindoh-01/heaters/heater-power",
       "type": "linear",
       "gain": 0.0004,
@@ -1672,13 +2623,46 @@
     },
     {
       "id": "C4",
-      "source": "sindoh-01/laser-scanner/laser-hours",
-      "target": "sindoh-01/laser-scanner/laser-health",
+      "source": "sindoh-01/laser/laser-hours",
+      "target": "sindoh-01/laser/laser-health",
       "type": "linear",
       "gain": -0.01,
       "lag_s": 0,
       "noise": 0.0,
       "validated": false
+    },
+    {
+      "id": "C5",
+      "source": "sindoh-01/laser/laser-power",
+      "target": "sindoh-01/laser/laser-temp",
+      "type": "linear",
+      "gain": 0.5,
+      "lag_s": 60,
+      "noise": 0.02,
+      "validated": false,
+      "note": "More laser output, warmer source (assumption)."
+    },
+    {
+      "id": "C6",
+      "source": "sindoh-01/build/layer-count",
+      "target": "sindoh-01/printed-part/part-height",
+      "type": "linear",
+      "gain": 0.1,
+      "lag_s": 0,
+      "noise": 0.0,
+      "validated": false,
+      "note": "Part height = layers x layer thickness (0.1 mm assumed)."
+    },
+    {
+      "id": "C7",
+      "source": "sindoh-01/heaters/bed-heater-temp",
+      "target": "sindoh-01/build-chamber/bed-surface-temp",
+      "type": "linear",
+      "gain": 1.0,
+      "lag_s": 120,
+      "noise": 0.02,
+      "validated": false,
+      "note": "Bed surface follows the chamber heater with a lag (assumption)."
     }
   ],
   "recipes": [
@@ -1783,7 +2767,7 @@
         {
           "at_s": 60,
           "action": "rampTag",
-          "target": "sindoh-01/laser-scanner/laser-health",
+          "target": "sindoh-01/laser/laser-health",
           "to": 15,
           "over_s": 3600
         }
