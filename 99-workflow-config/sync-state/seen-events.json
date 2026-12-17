@@ -13,13 +13,25 @@
       "checked_at": "2026-12-07T09:04:19",
       "outcome": "no-transcript"
     },
+    "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAJ9fdl8wAA|2026-12-11T12:00:00": {
+      "checked_at": "2026-12-14T08:17:23",
+      "outcome": "no-transcript"
+    },
     "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL27fJeAAA|2026-12-02T13:30:00": {
       "checked_at": "2026-12-03T13:09:11",
       "outcome": "written",
       "recording_id": "m365:a12f555ba2532930"
     },
+    "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL27fh-wAA|2026-12-10T15:00:00": {
+      "checked_at": "2026-12-13T19:38:47",
+      "outcome": "no-transcript"
+    },
     "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL27gL-AAA|2026-12-02T12:30:00": {
       "checked_at": "2026-12-03T13:07:20",
+      "outcome": "no-transcript"
+    },
+    "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL27gh3QAA|2026-12-07T13:00:00": {
+      "checked_at": "2026-12-11T09:15:32",
       "outcome": "no-transcript"
     },
     "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL27grGQAA|2026-12-02T07:00:00": {
@@ -46,8 +58,16 @@
       "checked_at": "2026-12-07T09:04:19",
       "outcome": "no-access"
     },
+    "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL27jRzwAA|2026-12-07T10:30:00": {
+      "checked_at": "2026-12-11T09:15:32",
+      "outcome": "no-access"
+    },
     "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL27k4EAAA|2026-12-03T10:00:00": {
       "checked_at": "2026-12-03T13:07:20",
+      "outcome": "no-transcript"
+    },
+    "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL27k5MgAA|2026-12-08T09:30:00": {
+      "checked_at": "2026-12-11T09:17:48",
       "outcome": "no-transcript"
     },
     "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL27kzcgAA|2026-12-03T08:30:00": {
@@ -58,9 +78,54 @@
       "checked_at": "2026-12-07T09:04:19",
       "outcome": "no-transcript"
     },
+    "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL2YZJdAAA|2026-12-08T14:00:00": {
+      "checked_at": "2026-12-11T09:18:43",
+      "outcome": "no-transcript"
+    },
     "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL2YchswAA|2026-12-01T07:30:00": {
       "checked_at": "2026-12-03T13:54:02",
       "outcome": "no-access"
+    },
+    "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL2tiMBQAA|2026-12-07T14:00:00": {
+      "checked_at": "2026-12-13T19:38:47",
+      "outcome": "no-transcript"
+    },
+    "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL2tmCaAAA|2026-12-03T13:00:00": {
+      "checked_at": "2026-12-11T09:14:16",
+      "outcome": "skipped"
+    },
+    "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL2tmCmgAA|2026-12-09T09:00:00": {
+      "checked_at": "2026-12-11T09:18:43",
+      "outcome": "no-transcript"
+    },
+    "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL3y3_5gAA|2026-12-07T13:00:00": {
+      "checked_at": "2026-12-11T09:15:32",
+      "outcome": "no-transcript"
+    },
+    "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL3y3dFAAA|2026-12-07T14:30:00": {
+      "checked_at": "2026-12-11T09:16:51",
+      "outcome": "no-transcript"
+    },
+    "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL3y4A-gAA|2026-12-07T16:00:00": {
+      "checked_at": "2026-12-11T09:16:51",
+      "outcome": "no-transcript"
+    },
+    "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL4LUd5QAA|2026-12-09T10:00:00": {
+      "checked_at": "2026-12-13T19:45:00",
+      "outcome": "written",
+      "recording_id": "m365:ce7f13d47b402b8a"
+    },
+    "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL4LWCNwAA|2026-12-11T08:30:00": {
+      "checked_at": "2026-12-13T19:38:47",
+      "outcome": "no-transcript"
+    },
+    "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL4YfjYAAA|2026-12-11T08:00:00": {
+      "checked_at": "2026-12-13T19:38:47",
+      "outcome": "no-transcript"
+    },
+    "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawAL4YhOzAAA|2026-12-14T14:30:00": {
+      "checked_at": "2026-12-15T08:01:26",
+      "outcome": "no-transcript"
     },
     "AAkALgAAAAAAHYQDEapmEc2byACqAC-EWg0AX8CESiBiKkWtE76g1mFLawALy9V0JAAA|2026-12-07T07:00:00": {
       "checked_at": "2026-12-07T09:04:19",
@@ -102,12 +167,89 @@
       "checked_at": "2026-12-07T09:04:19",
       "outcome": "no-transcript"
     },
+    "AAkBOQAICN9T9QlrAAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sAC2hILSkAABA=|2026-12-07T12:00:00": {
+      "checked_at": "2026-12-11T09:15:32",
+      "outcome": "no-transcript"
+    },
+    "AAkBOQAICN9T9QlrAAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sAC9u4GVoAABA=|2026-12-07T13:00:00": {
+      "checked_at": "2026-12-11T09:16:51",
+      "outcome": "no-transcript"
+    },
     "AAkBOQAICN9T9QlrAAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sACExwplcAABA=|2026-12-07T08:00:00": {
       "checked_at": "2026-12-07T09:04:19",
       "outcome": "no-transcript"
     },
     "AAkBOQAICN9T9QlrAAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sACdOe5kQAABA=|2026-12-07T08:00:00": {
       "checked_at": "2026-12-07T09:04:19",
+      "outcome": "no-transcript"
+    },
+    "AAkBOQAICN9UvjPUwAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sAC2hILSkAABA=|2026-12-08T12:00:00": {
+      "checked_at": "2026-12-11T09:17:48",
+      "outcome": "no-transcript"
+    },
+    "AAkBOQAICN9UvjPUwAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sAC8vThoIAABA=|2026-12-08T12:15:00": {
+      "checked_at": "2026-12-11T09:17:48",
+      "outcome": "no-transcript"
+    },
+    "AAkBOQAICN9UvjPUwAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sACdOe5kQAABA=|2026-12-08T08:00:00": {
+      "checked_at": "2026-12-11T09:17:48",
+      "outcome": "no-transcript"
+    },
+    "AAkBOQAICN9Vh14_gAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sABqcCQ2YAABA=|2026-12-09T10:30:00": {
+      "checked_at": "2026-12-11T09:19:50",
+      "outcome": "no-transcript"
+    },
+    "AAkBOQAICN9Vh14_gAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sAC2hILSkAABA=|2026-12-09T12:00:00": {
+      "checked_at": "2026-12-11T09:19:50",
+      "outcome": "no-transcript"
+    },
+    "AAkBOQAICN9Vh14_gAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sACdOe5kQAABA=|2026-12-09T08:00:00": {
+      "checked_at": "2026-12-11T09:18:43",
+      "outcome": "no-transcript"
+    },
+    "AAkBOQAICN9WUIioQAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sAC8vThoIAABA=|2026-12-10T12:15:00": {
+      "checked_at": "2026-12-13T19:38:47",
+      "outcome": "no-transcript"
+    },
+    "AAkBOQAICN9WUIioQAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sAC9rZHfUAABA=|2026-12-10T08:30:00": {
+      "checked_at": "2026-12-13T19:45:00",
+      "outcome": "written",
+      "recording_id": "m365:e7c7378ac26fa888"
+    },
+    "AAkBOQAICN9WUIioQAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sACdOe5kQAABA=|2026-12-10T08:00:00": {
+      "checked_at": "2026-12-11T09:19:50",
+      "outcome": "no-transcript"
+    },
+    "AAkBOQAICN9XGbMSAAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sAC1_wU9cAABA=|2026-12-11T09:30:00": {
+      "checked_at": "2026-12-13T19:38:47",
+      "outcome": "no-transcript"
+    },
+    "AAkBOQAICN9XGbMSAAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sAC2hILSkAABA=|2026-12-11T12:00:00": {
+      "checked_at": "2026-12-13T19:38:47",
+      "outcome": "no-transcript"
+    },
+    "AAkBOQAICN9XGbMSAAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sACdOe5kQAABA=|2026-12-11T08:00:00": {
+      "checked_at": "2026-12-13T19:38:47",
+      "outcome": "no-transcript"
+    },
+    "AAkBOQAICN9ZdTJPQAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sAB30X8CsAABA=|2026-12-14T14:00:00": {
+      "checked_at": "2026-12-15T08:01:26",
+      "outcome": "no-transcript"
+    },
+    "AAkBOQAICN9ZdTJPQAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sAC2hILSkAABA=|2026-12-14T12:00:00": {
+      "checked_at": "2026-12-15T08:01:26",
+      "outcome": "no-transcript"
+    },
+    "AAkBOQAICN9ZdTJPQAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sAC9mGI5kAABA=|2026-12-14T09:00:00": {
+      "checked_at": "2026-12-15T08:01:26",
+      "outcome": "no-transcript"
+    },
+    "AAkBOQAICN9ZdTJPQAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sAC9u4GVoAABA=|2026-12-14T13:00:00": {
+      "checked_at": "2026-12-15T08:01:26",
+      "outcome": "no-transcript"
+    },
+    "AAkBOQAICN9ZdTJPQAAuAAAAAB2EAxGqZhHNm8gAqgAvxFoNAF-AhEogYipFrRO_oNZhS2sACdOe5kQAABA=|2026-12-14T08:00:00": {
+      "checked_at": "2026-12-15T08:01:26",
       "outcome": "no-transcript"
     }
   },

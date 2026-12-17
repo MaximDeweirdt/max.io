@@ -8,7 +8,7 @@ industry:
 owner: maxim-deweirdt
 created: 2026-12-02
 last-updated: 2026-12-02
-entity-updated: 2026-12-07T10:12
+entity-updated: 2026-12-15T09:11
 ---
 
 # delaware

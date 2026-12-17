@@ -1,6 +1,6 @@
 {
   "routine": "evening-sync",
-  "started_at": "2026-12-07T09:58",
+  "started_at": "2026-12-17T09:54",
   "closed": true,
   "required": [
     "harvest",
@@ -19,58 +19,58 @@
     "harvest": {
       "outcome": "ok",
       "reason": null,
-      "at": "2026-12-07T09:59"
+      "at": "2026-12-17T09:54"
     },
     "sync-inbox": {
       "outcome": "ok",
       "reason": null,
-      "at": "2026-12-07T10:01"
+      "at": "2026-12-17T09:55"
     },
     "sync-plaud": {
       "outcome": "off",
       "reason": "adapters.plaud.enabled is false",
-      "at": "2026-12-07T10:01"
+      "at": "2026-12-17T09:55"
     },
     "sync-m365": {
-      "outcome": "ok",
-      "reason": null,
-      "at": "2026-12-07T10:06"
+      "outcome": "failed",
+      "reason": "M365 connector tools (outlook calendar, Teams, mail) not available in this session",
+      "at": "2026-12-17T09:55"
     },
     "messages": {
-      "outcome": "ok",
-      "reason": null,
-      "at": "2026-12-07T10:12"
+      "outcome": "failed",
+      "reason": "M365 connector tools not available in this session",
+      "at": "2026-12-17T09:55"
     },
     "refresh": {
       "outcome": "ok",
       "reason": null,
-      "at": "2026-12-07T10:12"
+      "at": "2026-12-17T09:55"
     },
     "projects": {
       "outcome": "ok",
       "reason": null,
-      "at": "2026-12-07T10:16"
+      "at": "2026-12-17T09:55"
     },
     "calendar": {
-      "outcome": "ok",
-      "reason": null,
-      "at": "2026-12-07T10:17"
+      "outcome": "failed",
+      "reason": "M365 calendar tool not available in this session and no calendar file for 2026-12-17",
+      "at": "2026-12-17T09:55"
     },
     "message-items": {
       "outcome": "ok",
       "reason": null,
-      "at": "2026-12-07T10:17"
+      "at": "2026-12-17T09:55"
     },
     "daily-note": {
       "outcome": "ok",
       "reason": null,
-      "at": "2026-12-07T10:17"
+      "at": "2026-12-17T09:55"
     },
     "verify": {
       "outcome": "ok",
       "reason": null,
-      "at": "2026-12-07T10:17"
+      "at": "2026-12-17T09:55"
     }
   },
-  "closed_at": "2026-12-07T10:17"
+  "closed_at": "2026-12-17T09:55"
 }

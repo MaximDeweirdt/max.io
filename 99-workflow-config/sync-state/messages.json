@@ -1,9 +1,16 @@
 {
   "closed_unread": [],
-  "cursor": "2026-12-07T08:54:26Z",
-  "gaps": [],
-  "last_run": "2026-12-07T09:08:00Z",
-  "next_gap": 1,
+  "cursor": "2026-12-15T07:47:05Z",
+  "gaps": [
+    {
+      "from": "2026-12-07T08:54:26Z",
+      "id": "1",
+      "source": "teams",
+      "to": "2026-12-09T14:08:12Z"
+    }
+  ],
+  "last_run": "2026-12-15T08:05:00Z",
+  "next_gap": 2,
   "proposed": [],
   "requeue": [],
   "version": 1

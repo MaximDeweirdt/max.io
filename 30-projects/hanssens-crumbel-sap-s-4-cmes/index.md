@@ -10,7 +10,7 @@ parent:
 stakeholders: [evelien-vanhooren, maxim-deweirdt, kim-clement, louis-hanssens-crumbel, yann-provoost, alexander-ceule]
 created: 2026-12-02
 last-updated: 2026-12-03
-meetings-7d: 1
+meetings-7d: 0
 meetings-30d: 1
 key-people: [alexander-ceule, yann-provoost]
 next-milestone:
